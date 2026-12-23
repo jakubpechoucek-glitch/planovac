@@ -27,9 +27,7 @@
       --text: #10302f;
       --muted: #566a68;
       --green: #1b6b45;  --green-bg: #dff2e6;
-      --orange: #8a4b00; --orange-bg: #ffecd0;
-      --blue: #2746bd;   --blue-bg: #e5eafb;
-      --red: #b3341a;    --red-bg: #fbe6e0;
+      --red: #b3341a;
       --radius: 14px;
       --shadow: none;
 
@@ -45,6 +43,9 @@
       --na-akci: #ffffff;
       --vikend: #e9eeeb;
       --hvezda: #b86a00;
+      --hvezda-obrys: #7f908d;
+      --ceka: #fff3dd;        /* ještě nemá moje hodnocení */
+      --volno-navic: #ffd08a; /* volno, které nestojí dovolenou */
 
       /* barvy osob (rozlišitelné i při barvosleposti) a text na nich */
       --jana:  #b01b55;  --na-jana:  #ffffff;
@@ -67,16 +68,17 @@
         --text: #e6f2f0;
         --muted: #a3bfbb;
         --green: #8ed8ae;  --green-bg: #14402d;
-        --orange: #ffcf8a; --orange-bg: #453212;
-        --blue: #aebdff;   --blue-bg: #1f2f63;
-        --red: #ff9c86;    --red-bg: #4a221a;
+        --red: #ff9c86;
         --laguna: #0d4245;
         --more: #062324;
         --svitani: #54401a;
         --akce: #ffb347;
         --na-akci: #10302f;
         --vikend: #183a3b;
-        --hvezda: #ffb347;
+        --hvezda: #ffcf8a;
+        --hvezda-obrys: #7f9d9a;
+        --ceka: #35301c;
+        --volno-navic: #8a6a33;
         --jana:  #d23a72;
         --jakub: #2bb3a2;  --jakub-svetla: #2a6a64;
         --lukas: #4a6ae8;
@@ -118,7 +120,6 @@
     nav.tabs button.active { background: var(--na-lagune); color: #0e4a4c; }
     nav.tabs .ikona { display: none; }
     .odznak { display: inline-block; min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--slunce); color: var(--na-slunci); font-size: .82rem; font-weight: 700; line-height: 20px; text-align: center; }
-    #vice-menu { display: contents; }
 
     /* osoba: kolečko se zkratkou */
     .osoba {
@@ -164,11 +165,6 @@
       font: inherit; font-size: .9rem; border: 1px solid var(--border-silny);
       border-radius: 10px; padding: 8px 10px; background: var(--card); color: var(--text);
     }
-
-    /* ── Legenda (Janina dovolená) ── */
-    .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .8rem; color: var(--muted); }
-    .legend span { display: inline-flex; align-items: center; gap: 5px; }
-    .legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
 
     /* ── Přehled: úvod s nejbližším společným volnem a rokem na obzoru ── */
     .uvod { background: var(--laguna); color: var(--na-lagune); overflow: hidden; }
@@ -296,18 +292,6 @@
     .den-detail dd { font-size: .9rem; overflow-wrap: anywhere; }
     .den-detail .btn { margin-top: 14px; }
 
-    /* ── Karty / KPI ── */
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    @media (max-width: 700px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-    .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
-    .kpi-label { font-size: .82rem; color: var(--muted); margin-bottom: 6px; }
-    .kpi-value { font-family: var(--patkove); font-size: 2.2rem; font-weight: 600; line-height: 1; margin-bottom: 6px; }
-    .kpi-sub { font-size: .8rem; color: var(--muted); }
-    .kpi-value.green { color: var(--green); } .kpi-value.orange { color: var(--orange); }
-    .kpi-value.red { color: var(--red); } .kpi-value.blue { color: var(--blue); }
-    .progress-track { background: var(--border); border-radius: 999px; height: 12px; overflow: hidden; display: flex; }
-    .progress-track > div { height: 100%; }
-
     /* ── Seznamy ── */
     .list { display: flex; flex-direction: column; }
     .item { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--border); }
@@ -318,59 +302,183 @@
     .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
     .pill { font-size: .78rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
     .pill.green { background: var(--green-bg); color: var(--green); }
-    .pill.orange { background: var(--orange-bg); color: var(--orange); }
-    .pill.blue { background: var(--blue-bg); color: var(--blue); }
-    .pill.red { background: var(--red-bg); color: var(--red); }
-    .pill.grey { background: var(--bg); color: var(--muted); }
     .empty { font-size: .9rem; color: var(--muted); padding: 12px 0; }
 
-    /* ── Okna ── */
-    .okno { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-    .okno + .okno { margin-top: 8px; }
-    .okno .delka { font-family: var(--patkove); font-size: 1.6rem; font-weight: 600; min-width: 54px; text-align: center; line-height: 1; }
-    .okno .delka small { display: block; font-family: var(--bezpatkove); font-size: .78rem; font-weight: 500; color: var(--muted); margin-top: 2px; }
-    .okno .main { flex: 1; min-width: 180px; }
-
-    /* ── Nabídka termínů ── */
-    .terminy { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 8px; }
-    .termin { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: flex; gap: 12px; align-items: center; }
-    .termin .delka { font-family: var(--patkove); font-size: 1.3rem; font-weight: 600; min-width: 48px; padding: 7px 0 6px; border-radius: 10px; background: var(--slunce); color: var(--na-slunci); text-align: center; line-height: 1; }
-    .termin .delka small { display: block; font-family: var(--bezpatkove); font-size: .78rem; font-weight: 500; }
-    .termin .main { flex: 1; min-width: 0; }
-    .termin .t { font-weight: 700; font-size: .92rem; }
-    .termin .d { font-size: .82rem; color: var(--muted); margin-top: 2px; }
-
-    .cesta.blik { animation: blik 1.6s ease; }
+    /* ── Cesty a Janina dovolená: společné prvky ── */
+    body:has(.cesty) { background: var(--card); }
+    .obal.cesty { padding-bottom: 64px; }
+    .cesty > .nadpis { flex-wrap: wrap; padding-top: 40px; }
+    .vysvetleni { font-size: .92rem; color: var(--muted); max-width: 86ch; margin-top: 12px; }
+    .odkaz { font: inherit; font-weight: 600; color: var(--akce); background: none; border: none; min-height: 44px; padding: 0; cursor: pointer; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+    .uvod .odkaz { color: inherit; }
+    .btn.na-vode { background: none; border-color: var(--na-lagune-tlum); color: #fff; }
+    .btn.na-vode:hover { border-color: #fff; }
+    .btn.mazat { color: var(--red); }
+    .blik { animation: blik 1.6s ease; border-radius: var(--radius); }
     @keyframes blik { 0%, 60% { box-shadow: 0 0 0 3px var(--slunce); } 100% { box-shadow: none; } }
+    details summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; gap: 8px; list-style: none; }
+    details summary::-webkit-details-marker { display: none; }
+    details summary::before { content: ''; width: 8px; height: 8px; margin: 0 4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); flex: none; }
+    details[open] > summary::before { transform: rotate(45deg); }
 
-    /* ── Varianty destinací ── */
-    .varianty { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
-    .varianta { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; background: var(--bg); flex-wrap: wrap; }
-    .varianta + .varianta { margin-top: 6px; }
-    .varianta.vede { background: var(--orange-bg); }
-    .varianta.vybrana { background: var(--green-bg); }
-    .varianta .poradi { width: 18px; text-align: center; font-weight: 700; color: var(--muted); }
-    .varianta .main { flex: 1; min-width: 160px; }
-    .varianta .zeme { font-weight: 700; font-size: .98rem; }
-    .varianta .detail { font-weight: 400; color: var(--muted); font-size: .88rem; }
-    .varianta .kdo { font-size: .82rem; color: var(--muted); margin-top: 2px; }
-    .varianta .ostatni span { margin-right: 8px; white-space: nowrap; color: var(--hvezda); }
-    .skore-d { text-align: right; min-width: 44px; }
-    .skore-d b { font-family: var(--patkove); font-size: 1.25rem; font-weight: 600; }
-    .skore-d small { display: block; font-size: .78rem; color: var(--muted); }
-    .akce-d { display: flex; gap: 2px; }
+    /* ── Cesty: kdy můžeme vyrazit, termín = slunce nad obzorem ── */
+    .uvod h1 { font: 600 clamp(1.9rem, 4vw, 2.75rem)/1.1 var(--patkove); letter-spacing: -.015em; color: #fff; }
+    .kdy-hlava { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-top: 32px; }
+    .kdy-popis { margin-top: 10px !important; font-size: .98rem; }
+    .prepinac { display: flex; padding: 4px; border-radius: 26px; background: var(--more); }
+    .prepinac button { font: inherit; font-size: .95rem; font-weight: 600; min-height: 44px; padding: 0 18px; border: none; border-radius: 22px; background: none; color: var(--na-lagune); cursor: pointer; }
+    .prepinac button[aria-pressed="true"] { background: var(--na-lagune); color: #0e4a4c; }
+    .pas-terminu { overflow-x: auto; background: linear-gradient(transparent 108px, #ffcf8a 108px 110px, var(--more) 110px); }
+    .pas-terminu ul { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(196px, 1fr); gap: 0 20px; width: fit-content; min-width: 100%; max-width: none; padding-inline: max(clamp(16px, 3vw, 32px), calc((100vw - 1176px) / 2)); }
+    .pas-terminu li { display: flex; flex-direction: column; max-width: 280px; }
+    .pas-terminu .obloha { height: 108px; display: flex; align-items: flex-end; }
+    .pas-terminu .obloha span { display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; border-radius: 999px 999px 0 0; background: var(--slunce); color: #10302f; font: 600 1.6rem/1.15 var(--patkove); }
+    .pas-terminu .obloha .obsazeno { background: #d9a65f; }
+    .pas-terminu .voda { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 16px 0 24px; }
+    .pas-terminu .voda b { color: #fff; font-weight: 600; font-size: 1.02rem; line-height: 1.35; }
+    .pas-terminu .voda p { font-size: .9rem; color: var(--na-lagune-tlum); margin: 2px 0 6px; }
+    .pas-terminu .voda .odkaz { font-size: .9rem; line-height: 1.35; }
+    .pas-terminu .voda .btn { margin-top: auto; }
+    .pas-terminu.prazdny { background: var(--more); margin-top: 24px; padding: 20px 0; }
 
-    /* ── Cesty ── */
-    .cesta { border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
-    .cesta + .cesta { margin-top: 10px; }
-    .cesta.potvrzena { border-color: var(--akce); }
-    .cesta.zamitnuta { opacity: .6; }
-    .cesta .hlava { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
-    .cesta .nazev { font-weight: 700; font-size: 1.1rem; }
-    .cesta .info { font-size: .85rem; color: var(--muted); margin-top: 3px; }
-    .hvezdy { letter-spacing: 1px; }
-    .hvezdy button { background: none; border: none; font-size: 1.35rem; cursor: pointer; color: var(--border-silny); padding: 4px 2px; line-height: 1; }
-    .hvezdy button.on { color: #f5a02c; }
+    /* ── Cesty: návrh termínu, vlevo kdo může, vpravo hlasování ── */
+    .plan { display: flex; flex-wrap: wrap; gap: 28px 48px; padding: 28px 0 40px; }
+    .plan + .plan { border-top: 1px solid var(--border-silny); }
+    .plan-termin { flex: 1 1 320px; min-width: 0; }
+    .plan-hlasy { flex: 2.2 1 600px; min-width: 0; }
+    .plan h3 { font: 600 clamp(1.7rem, 3vw, 2.1rem)/1.18 var(--patkove); letter-spacing: -.01em; }
+    .plan-popis { color: var(--muted); margin: 6px 0 20px; }
+    .plan .row, .potvrzena .row { margin-top: 14px; }
+    .plan-stav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; min-height: 44px; }
+    .pridat-tip { font: inherit; font-weight: 600; width: 100%; min-height: 92px; margin-top: 14px; padding: 14px; border: 2px dashed var(--border-silny); border-radius: var(--radius); background: none; color: var(--akce); cursor: pointer; }
+    .pridat-tip:hover { border-color: var(--akce); }
+    .pridat-tip small { display: block; font-size: .9rem; font-weight: 400; color: var(--muted); }
+
+    .den-po-dni { display: grid; grid-template-columns: 52px repeat(var(--n), minmax(0, 1fr)); gap: 3px; align-items: center; }
+    .den-po-dni.husty { column-gap: 1px; }
+    .den-po-dni > span { font-size: .82rem; line-height: 1.25; text-align: center; color: var(--muted); }
+    .den-po-dni > span b { display: block; font-weight: 600; color: var(--text); }
+    .den-po-dni.husty > span { text-align: left; white-space: nowrap; }
+    .den-po-dni > span.svatek, .den-po-dni > span.svatek b { color: var(--red); }
+    .den-po-dni > span.kdo { font-size: .9rem; font-weight: 600; color: var(--text); text-align: left; }
+    .den-po-dni i { height: 20px; border-radius: 5px; background: var(--vikend); }
+    .den-po-dni.husty i { border-radius: 2px; }
+    .den-po-dni i.volno, .den-po-dni i.jinde { background: var(--b); }
+    .den-po-dni i.slabe { background: color-mix(in srgb, var(--b) 42%, var(--card)); }
+    .den-po-dni i.jinde { background: var(--card); border: 2px solid var(--b); }
+    .den-klic { font-size: .85rem; color: var(--muted); margin-top: 8px; }
+    .fakta { list-style: none; margin-top: 16px; }
+    .fakta li { padding: 10px 0; border-top: 1px solid var(--border); }
+    .fakta li b { display: block; font-weight: 600; }
+    .fakta li span { font-size: .9rem; color: var(--muted); }
+    .fakta li.pozor b { color: var(--red); }
+
+    /* hvězdičky */
+    .hvezdy { display: flex; margin-left: -4px; }
+    .hvezdy button { width: 34px; height: 44px; padding: 0; border: none; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .hvezdy svg { width: 28px; height: 28px; fill: none; stroke: var(--hvezda-obrys); stroke-width: 1.6; stroke-linejoin: round; }
+    .hvezdy .on svg { fill: #f5a02c; stroke: var(--hvezda); }
+    .hvezdy button:hover svg { stroke: var(--hvezda); }
+
+    /* tabulka hlasování (počítač, tablet) */
+    .plan-hlasy .scroll { overflow-x: auto; }
+    .hlasy { width: 100%; min-width: 660px; border-collapse: collapse; font-size: .95rem; }
+    .hlasy th, .hlasy td { padding: 10px 8px; text-align: left; font-weight: 400; border-bottom: 1px solid var(--border); }
+    .hlasy thead th, .hlasy thead td { padding-top: 0; font-size: .9rem; font-weight: 600; color: var(--muted); border-bottom-color: var(--border-silny); }
+    .hlasy tbody tr:last-child > * { border-bottom: none; }
+    .hlasy .c { text-align: center; }
+    .hlasy .p { text-align: right; }
+    .hlasy th > div { display: flex; align-items: center; gap: 12px; }
+    .hlasy th b { font-size: 1.05rem; line-height: 1.3; }
+    .hlasy small { display: block; font-size: .88rem; line-height: 1.35; color: var(--muted); }
+    .hlasy .nehodnoceno { background: var(--ceka); }
+    .vlajka { font-size: 1.75rem; line-height: 1; flex: none; width: 34px; }
+    .prumer { font: 600 1.45rem/1.2 var(--patkove); }
+    .muj-tip { display: flex; gap: 16px; font-size: .9rem; }
+    .hlasy .muj-tip { margin: -8px 0 -10px; }
+    .muj-tip .odkaz:last-child { color: var(--red); }
+
+    /* karta hlasování (telefon) */
+    .karta-hlasu { padding-bottom: 8px; }
+    .postup { display: flex; gap: 6px; margin-bottom: 14px; }
+    .postup i { flex: 1; height: 6px; border-radius: 3px; background: var(--border-silny); }
+    .postup .mam { background: var(--akce); }
+    .postup .ted { background: #f5a02c; }
+    .obrazek { border-radius: 20px; overflow: hidden; background: var(--laguna); color: var(--na-lagune); }
+    .obrazek .nebe { position: relative; height: 128px; border-bottom: 2px solid #ffcf8a; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
+    .obrazek .nebe::before { content: ''; position: absolute; left: 50%; bottom: 0; width: 208px; height: 104px; margin-left: -104px; border-radius: 104px 104px 0 0; background: var(--slunce); }
+    .obrazek .nebe span { position: relative; font-size: 4rem; line-height: 1; padding-bottom: 16px; }
+    .obrazek .popis { background: var(--more); padding: 14px 18px 16px; }
+    .obrazek h4 { font: 600 1.6rem/1.2 var(--patkove); color: #fff; }
+    .obrazek p { font-size: .95rem; }
+    .karta-hlasu .hvezdy { justify-content: center; margin: 14px 0 0; }
+    .karta-hlasu .hvezdy button { width: 54px; height: 54px; }
+    .karta-hlasu .hvezdy svg { width: 42px; height: 42px; }
+    .karta-hlasu .rada { text-align: center; font-size: .92rem; color: var(--muted); }
+    .od-ostatnich { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 16px 0; }
+    .od-ostatnich > span { display: flex; align-items: center; gap: 8px; font-size: .88rem; line-height: 1.3; }
+    .od-ostatnich b { display: block; font-weight: 600; }
+    .od-ostatnich .osoba { width: 32px; height: 32px; }
+    .kroky { display: flex; gap: 10px; }
+    .kroky .btn:last-child { flex: 1; }
+    .poradi-nadpis { font-size: 1.1rem; margin-top: 22px; }
+    .poradi { list-style: none; }
+    .poradi li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .poradi li:last-child { border-bottom: none; }
+    .poradi .main { flex: 1; min-width: 0; }
+    .poradi .main b { display: block; line-height: 1.3; }
+    .poradi small { font-size: .88rem; color: var(--muted); }
+    .poradi .btn { padding: 0 14px; }
+
+    /* potvrzené a zamítnuté */
+    .potvrzena { display: flex; flex-wrap: wrap; margin-top: 18px; border-radius: 18px; overflow: hidden; background: var(--laguna); color: var(--na-lagune); }
+    .potvrzena .zapad { flex: 1 1 260px; position: relative; min-height: 190px; overflow: hidden; background: linear-gradient(transparent calc(100% - 46px), #ffcf8a calc(100% - 46px) calc(100% - 44px), var(--more) calc(100% - 44px)); }
+    .potvrzena .zapad i { position: absolute; left: 50%; bottom: 46px; width: 180px; height: 90px; margin-left: -110px; border-radius: 90px 90px 0 0; background: var(--slunce); }
+    .potvrzena .zapad svg { position: absolute; left: 50%; bottom: 45px; width: 104px; margin-left: -28px; color: #0a2c2e; }
+    .potvrzena-text { flex: 2.4 1 460px; min-width: 0; padding: 26px 30px; }
+    .potvrzena h3 { font: 600 1.85rem/1.2 var(--patkove); color: #fff; }
+    .potvrzena .fakta { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); column-gap: 28px; }
+    .potvrzena .fakta li { border-color: rgba(169,207,203,.28); }
+    .potvrzena .fakta li span { color: var(--na-lagune-tlum); }
+    .potvrzena .fakta li.pozor b { color: #ffcf8a; }
+    .potvrzena .btn.na-vode { background: none; }
+    .vysledky { list-style: none; font-size: .92rem; }
+    .vysledky li { padding: 3px 0; }
+    .vysledky b { font-weight: 600; }
+    .zamitnuta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+    .zamitnuta .main { flex: 1 1 320px; min-width: 0; }
+    .zamitnuta .main > span { display: block; font-size: .92rem; color: var(--muted); }
+
+    /* ── Janina dovolená: kolik zbývá, políčko = den nároku ── */
+    .dovolena .obal { padding-top: 34px; padding-bottom: 34px; }
+    .dov-hlava { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 22px 40px; }
+    .dov-kolik { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 28px; }
+    .dov-kolik .cislo { font: 600 clamp(6.4rem, 15vw, 11rem)/.8 var(--patkove); letter-spacing: -.04em; color: var(--slunce); }
+    .dov-kolik .cislo.pres { color: #ff9c86; }
+    .dov-kolik p { margin-top: 6px; }
+    .dov-akce { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+    .dov-akce label { display: flex; align-items: center; gap: 10px; }
+    .dov-akce select { min-height: 44px; padding: 0 14px; border-radius: 22px; border-color: var(--na-lagune-tlum); background: var(--laguna); color: #fff; font-weight: 600; }
+    .policka { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 5px; margin-top: 30px; }
+    .policka i, .policka-klic i { height: 44px; border-radius: 6px; background: rgba(169,207,203,.2); }
+    .policka .zapsano, .policka-klic .zapsano { background: var(--slunce); }
+    .policka .cerpano, .policka-klic .cerpano { background: var(--na-lagune-tlum); }
+    .policka .pres, .policka-klic .pres { background: #ff9c86; }
+    .policka-klic { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 12px; font-size: .95rem; }
+    .policka-klic span { display: inline-flex; align-items: center; gap: 8px; }
+    .policka-klic i { width: 14px; height: 14px; border-radius: 4px; }
+    .dov-seznam, .vyplati { list-style: none; margin-top: 6px; }
+    .dov-seznam li, .vyplati li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+    .dov-seznam .main { flex: 1 1 280px; min-width: 0; }
+    .vyplati .main { flex: 1 1 250px; min-width: 0; }
+    .dov-seznam .main b, .vyplati .main b { display: block; font-size: 1.12rem; line-height: 1.35; overflow-wrap: anywhere; }
+    .dov-seznam .main span, .vyplati .main span { font-size: .92rem; color: var(--muted); }
+    .pomer { flex: 2 1 380px; min-width: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; }
+    .pomer i { height: 26px; border-radius: 4px; background: var(--volno-navic); }
+    .pomer .dov { background: var(--jana); }
+    .cena { flex: 0 0 160px; font-size: .95rem; line-height: 1.4; }
+    .cena b { display: block; }
+    .cena.siroka { flex: 2 1 568px; }
 
     /* ── Dialog ── */
     dialog { margin: auto; border: none; border-radius: 18px; padding: 0; background: var(--card); color: var(--text); width: min(460px, calc(100vw - 32px)); box-shadow: 0 20px 50px rgba(0,0,0,.3); }
@@ -445,14 +553,6 @@
       nav.tabs > button.active { background: none; color: var(--akce); }
       nav.tabs .ikona { display: block; width: 24px; height: 24px; }
       nav.tabs .odznak { position: absolute; top: 6px; left: 50%; margin-left: 7px; min-width: 18px; padding: 0 5px; line-height: 18px; }
-      #vice-menu { display: none; }
-      #vice-menu.otevrene {
-        display: block; position: absolute; right: 8px; bottom: calc(100% + 8px); padding: 6px; border-radius: 16px;
-        background: var(--card); border: 1px solid var(--border); box-shadow: 0 12px 32px rgba(0,0,0,.25);
-      }
-      #vice-menu button { width: 100%; min-height: 48px; padding: 0 18px; border-radius: 12px; font-size: 1rem; color: var(--text); }
-      #vice-menu button.active { background: var(--bg); color: var(--akce); }
-
       .uvod-text { padding-top: 18px; gap: 16px; }
       .uvod-text > div { flex-basis: 100%; }
       .uvod-text .btn { width: 100%; }
@@ -471,9 +571,30 @@
       input, select, textarea { font-size: 16px; }
       .lety-radek { grid-template-columns: 1fr auto; }
       .lety-radek [data-let="text"] { grid-area: 2 / 1 / 3 / -1; }
+      .cesty > .nadpis { padding-top: 28px; }
+      .kdy-hlava { padding-top: 14px; }
+      .prepinac { width: 100%; }
+      .prepinac button { flex: 1; padding: 0 8px; }
+      .plan { flex-direction: column; flex-wrap: nowrap; gap: 0; padding: 20px 0 28px; }
+      .plan-termin, .plan-hlasy { flex: none; }
+      .plan-popis { margin-bottom: 8px; }
+      .potvrzena { flex-direction: column; }
+      .potvrzena .zapad { flex: none; min-height: 150px; }
+      .potvrzena-text { flex: none; padding: 20px 18px; }
+      .dovolena .obal { padding-top: 14px; padding-bottom: 24px; }
+      .dov-akce { width: 100%; }
+      .dov-akce .btn { flex: 1; }
+      .policka { grid-template-columns: repeat(auto-fill, minmax(22px, 1fr)); margin-top: 24px; }
+      .policka i { height: 30px; }
+      .dov-seznam .main { flex: 1 1 200px; }
+      .vyplati li { gap: 10px 16px; }
+      .vyplati .main, .pomer, .cena.siroka { flex: 1 1 100%; }
+      .cena { flex: 1; }
+      .pomer { gap: 2px; }
+      .pomer i { height: 20px; border-radius: 3px; }
       .toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
     }
-    @media (prefers-reduced-motion: reduce) { .cesta.blik { animation: none; outline: 3px solid var(--slunce); } }
+    @media (prefers-reduced-motion: reduce) { .blik { animation: none; outline: 3px solid var(--slunce); } }
   </style>
 </head>
 <body>
@@ -485,17 +606,13 @@
     <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M6 17a9 9 0 0 1 18 0z" fill="#ffb347"/><path d="M3 20.500h24M7 24.500h16" stroke="#ffb347" stroke-width="2" stroke-linecap="round"/></svg>
     Plánovač
   </div>
-  <!-- na telefonu je lišta záložek dole a poslední dvě se schovají pod Víc -->
+  <!-- na telefonu je lišta záložek dole -->
   <nav class="tabs" id="tabs" aria-label="Hlavní">
     <button data-view="prehled" class="active"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16h18M7 20h10M6 16a6 6 0 0 1 12 0M12 4v3M4.500 8l2 2M19.500 8l-2 2"/></svg>Přehled</button>
     <button data-view="kalendar" class="jen-uzka"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Kalendář</button>
     <button data-view="cesty"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.500 2.500 5.200 5.700.8-4.100 4 1 5.700-5.100-2.700-5.100 2.700 1-5.700-4.100-4 5.700-.8z"/></svg><span>Cesty<span class="dlouhy"> a hlasování</span></span><span class="odznak" id="odznak-cesty" hidden></span></button>
     <button data-view="jana"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M4 13h16"/></svg><span class="dlouhy">Janina dovolená</span><span class="kratky">Dovolená</span></button>
-    <div id="vice-menu">
-      <button data-view="okna">Společná volna</button>
-      <button data-view="upravy">Úpravy</button>
-    </div>
-    <button id="vice" class="jen-uzka" aria-expanded="false" aria-controls="vice-menu"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></svg>Víc</button>
+    <button data-view="upravy"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Úpravy</button>
   </nav>
   <div class="lista-vpravo">
     <a class="btn-back" href="/rozcestnik/">Rozcestník</a>
@@ -660,7 +777,8 @@ function fmtDlouze(a, b) {
 const fmtMeziDny = (a, b) => `${a.slice(0, 7) === b.slice(0, 7) ? `${D(a).getUTCDate()}.` : fmtKratce(a)}–${fmtKratce(b)}`.replaceAll(' ', '\u00a0');
 const velke = (t) => t[0].toUpperCase() + t.slice(1);
 const destinaciSlovo = (n) => n === 1 ? 'destinace' : (n >= 2 && n <= 4 ? 'destinace' : 'destinací');
-const dniSlovo = (n) => n === 1 ? 'den' : (n >= 2 && n <= 4 ? 'dny' : 'dní');
+const kolikSlovo = (n, jeden, dva, pet) => n === 1 ? jeden : n >= 2 && n <= 4 ? dva : pet;
+const dniSlovo = (n) => kolikSlovo(n, 'den', 'dny', 'dní');
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 // přihlášený člen → klíč osoby („Jana Pěchoučková" → jana)
@@ -844,17 +962,10 @@ const jeVolno = (o, s) => stavDne(o, s).volno;
 // může jet s rodinou: má volno a není pryč (služební nebo soukromá cesta)
 const jeDostupny = (o, s) => { const st = stavDne(o, s); return st.volno && !st.pryc; };
 
-// Kolik pracovních dnů dovolené by Jana čerpala v rozsahu (bez dnů, kdy už dovolenou má)
-function janaPotrebuje(a, b, ignorovatCestu = null) {
-  let n = 0;
-  for (const s of dny(a, b)) {
-    if (!pracovniDen(s)) continue;
-    const z = idx.zaznamy.jana.get(s) || [];
-    if (z.some(r => r.typ !== 'vyuka' && (r.cesta_id == null || r.cesta_id !== ignorovatCestu))) continue;
-    n++;
-  }
-  return n;
-}
+// Pracovní dny v rozsahu, na které by si Jana musela vzít dovolenou (bez dnů, kdy už něco zapsaného má)
+const janaDnyDovolene = (a, b, ignorovatCestu = null) => [...dny(a, b)].filter(s => pracovniDen(s)
+  && !(idx.zaznamy.jana.get(s) || []).some(r => r.typ !== 'vyuka' && (r.cesta_id == null || r.cesta_id !== ignorovatCestu)));
+const janaPotrebuje = (a, b, ignorovatCestu = null) => janaDnyDovolene(a, b, ignorovatCestu).length;
 
 // Janina čerpaná dovolená v kalendářním roce: množina pracovních dnů
 // čerpá Janinu dovolenou: dovolená a soukromá cesta (v pracovní dny)
@@ -875,14 +986,12 @@ function spolecnaOkna(od, doDne, minDelka) {
   let start = null;
   const uzavri = (konec) => {
     if (start && pocetDni(start, konec) >= minDelka) {
-      let matej = 0, matejPryc = 0, janaSluzebne = 0;
+      let matej = 0, janaSluzebne = 0;
       for (const s of dny(start, konec)) {
-        const m = stavDne('matej', s);
-        if (m.volno && !m.pryc) matej++;
-        if (m.volno && m.pryc) matejPryc++;
+        if (jeDostupny('matej', s)) matej++;
         if (stavDne('jana', s).typ === 'sluzebni') janaSluzebne++;
       }
-      okna.push({ zacatek: start, konec, delka: pocetDni(start, konec), janaDov: janaPotrebuje(start, konec), janaSluzebne, matej, matejPryc });
+      okna.push({ zacatek: start, konec, delka: pocetDni(start, konec), janaDov: janaPotrebuje(start, konec), janaSluzebne, matej });
     }
     start = null;
   };
@@ -959,16 +1068,20 @@ function prekresli() {
     b.classList.toggle('active', on);
     on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
   });
-  document.getElementById('vice').classList.toggle('active', !!document.querySelector('#vice-menu .active'));
   const n = cekaNaMe(), odznak = document.getElementById('odznak-cesty');
   odznak.hidden = !n;
   odznak.textContent = n;
   odznak.title = `Čeká na tebe ${n}× – destinace nebo hodnocení`;
-  const v = { prehled: viewPrehled, kalendar: viewKalendar, okna: viewOkna, cesty: viewCesty, jana: viewJana, upravy: viewUpravy }[stav.view];
+  const v = { prehled: viewPrehled, kalendar: viewKalendar, cesty: viewCesty, jana: viewJana, upravy: viewUpravy }[stav.view];
   // překreslení zahodí ovládací prvek s fokusem → vrátit ho na stejné místo (ovládání klávesnicí)
   const f = app.contains(document.activeElement) ? document.activeElement.dataset : {};
   const stejny = (d) => ['akce', 'id', 'did', 'n', 'smer'].every(k => d[k] === f[k]);
-  app.innerHTML = ['prehled', 'kalendar'].includes(stav.view) ? v() : `<div class="obal view">${v()}</div>`;
+  // totéž s rozbalenými podrobnostmi a vodorovným posunem
+  const rozbalene = [...app.querySelectorAll('details[open][data-rozbal]')].map(d => d.dataset.rozbal);
+  const posuny = [...app.querySelectorAll('[data-posun]')].map(e => [e.dataset.posun, e.scrollLeft]);
+  app.innerHTML = stav.view === 'upravy' ? `<div class="obal view">${v()}</div>` : v();
+  app.querySelectorAll('[data-rozbal]').forEach(d => { d.open = rozbalene.includes(d.dataset.rozbal); });
+  for (const [klic, x] of posuny) { const e = app.querySelector(`[data-posun="${klic}"]`); if (e) e.scrollLeft = x; }
   if (f.akce) [...app.querySelectorAll('[data-akce]')].find(e => stejny(e.dataset))?.focus({ preventScroll: true });
   rozmistiObzor();
 }
@@ -1378,205 +1491,288 @@ function viewKalendar() {
     </section>`;
 }
 
-// ── Společná volna ──
-function viewOkna() {
-  const okna = spolecnaOkna(DNES, horizont(), OKNA_MIN);
-  const polozka = (w) => {
-    const janaTxt = w.janaDov === 0
-      ? `<span class="pill green">Jana bez dovolené</span>`
-      : `<span class="pill orange">Jana: ${w.janaDov} ${dniSlovo(w.janaDov)} dovolené</span>`;
-    const matejTxt = (w.matej === w.delka ? `<span class="pill blue">Matěj celou dobu volno</span>`
-      : w.matej > 0 ? `<span class="pill grey">Matěj volno ${w.matej} z ${w.delka} dní</span>` : '')
-      + (w.matejPryc ? `<span class="pill grey">Matěj ${w.matejPryc} ${dniSlovo(w.matejPryc)} jinde</span>` : '');
-    const sluzebneTxt = w.janaSluzebne ? `<span class="pill red">Jana ${w.janaSluzebne} ${dniSlovo(w.janaSluzebne)} na služební cestě</span>` : '';
-    const popis = [...new Set([...dny(w.zacatek, w.konec)].flatMap(s => (idx.zaznamy.lukas.get(s) || []).map(r => r.popis)))].join(', ');
-    return `
-      <div class="okno">
-        <div class="delka">${w.delka}<small>${dniSlovo(w.delka)}</small></div>
-        <div class="main">
-          <div class="t" style="font-weight:700">${fmtRozsah(w.zacatek, w.konec)}</div>
-          <div class="d" style="font-size:.78rem;color:var(--muted);margin:2px 0 6px">${esc(popis) || 'víkend / svátky'}</div>
-          <div class="row">${janaTxt}${sluzebneTxt}${matejTxt}</div>
-        </div>
-        <button class="btn small" data-akce="navrhnout" data-od="${w.zacatek}" data-do="${w.konec}">Navrhnout cestu</button>
-      </div>`;
-  };
-  return `
-    <div class="panel">
-      <h2 style="margin-bottom:6px">Kdy můžeme jet spolu</h2>
-      <div class="sub">Úseky alespoň ${OKNA_MIN} dny, kdy má volno Lukáš i Jakub. U každého je vidět, kolik pracovních dnů dovolené by si musela vzít Jana
-        (víkendy a filipínské svátky se nepočítají), jestli není na služební cestě a jestli by mohl přiletět Matěj. Jakub má volno od ${fmt(jakubVolnoOd())}.</div>
-      ${okna.length ? okna.map(polozka).join('') : '<div class="empty">V zapsaném období žádné takové okno není.</div>'}
-    </div>`;
+// ── Cesty a hlasování ──
+// nabídka termínů: jen společné volno, nebo i volno, na které by si Jana vzala dovolenou
+let terminyDov = false;
+// pořadí destinací se během hlasování nemění, aby řádek neujel pod rukou; srovná se při příchodu na záložku
+let poradiDest = {};
+// telefon: která destinace je u návrhu zrovna na kartě
+let kartaDest = {};
+const srovnejDestinace = () => { poradiDest = {}; kartaDest = {}; };
+
+const HVEZDA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>';
+const hvezdyHtml = (did, moje) => `<div class="hvezdy" role="group" aria-label="Tvoje hodnocení">${[1, 2, 3, 4, 5].map(n =>
+  `<button data-akce="hlas" data-did="${did}" data-n="${n}" class="${n <= moje ? 'on' : ''}" aria-pressed="${n === moje}" aria-label="${n} z 5" title="${n} z 5">${HVEZDA}</button>`).join('')}</div>`;
+const vyjmenuj = (pole) => pole.join(', ').replace(/, ([^,]*)$/, ' a $1');
+const desetinne = (n) => n.toFixed(1).replace('.', ',');
+const krestni = (jmeno) => OSOBA[osobaZeJmena(jmeno)]?.jmeno || (jmeno || '').split(' ')[0] || '—';
+// „🇯🇵 Japonsko“ → vlajka a název; starší destinace můžou být bez vlajky
+function rozlozZemi(zeme) {
+  const m = zeme.match(/^(\p{Regional_Indicator}{2}|\p{Extended_Pictographic}\uFE0F?)\s+(.+)$/u);
+  return m ? { vlajka: m[1], nazev: m[2] } : { vlajka: '', nazev: zeme };
+}
+// destinace termínu od nejlepší: průměr, pak počet hlasů, pak pořadí přidání
+function destinaceCesty(c) {
+  return stav.destinace.filter(d => d.cesta_id === c.id).map(d => {
+    const hl = stav.hlasy.filter(h => h.destinace_id === d.id);
+    const od = Object.fromEntries(hl.map(h => [osobaZeJmena(h.kdo), h.hodnoceni]));
+    return { ...d, ...rozlozZemi(d.zeme), hl, od, prumer: hl.length ? hl.reduce((a, h) => a + h.hodnoceni, 0) / hl.length : 0 };
+  }).sort((a, b) => b.prumer - a.prumer || b.hl.length - a.hl.length || a.id - b.id);
+}
+// v čele: nejlepší průměr a počet hlasů; při shodě jich je víc
+const vCele = (razene) => razene.filter(d => d.hl.length && d.prumer === razene[0].prumer && d.hl.length === razene[0].hl.length);
+// dny → „21.–24. 12. a 28. 12.“
+function rozsahy(seznam) {
+  const useky = [];
+  for (const s of seznam) {
+    const p = useky[useky.length - 1];
+    if (p && plus(p[1], 1) === s) p[1] = s; else useky.push([s, s]);
+  }
+  const t = useky.map(([a, b]) => a === b ? fmtKratce(a).replace(' ', '\u00a0') : fmtMeziDny(a, b));
+  return t.length > 4 ? `${t.length} úseků, ${fmtMeziDny(seznam[0], seznam[seznam.length - 1])}` : vyjmenuj(t);
 }
 
-// ── Cesty a hlasování ──
+// Kdo v termínu může a co to stojí: [{ t: věta, d: podrobnost, pozor: je to překážka }]
+function faktaTerminu(a, b) {
+  const vse = [...dny(a, b)], n = vse.length, f = [], celou = [];
+  const jinde = vse.filter(s => stavDne('jana', s).pryc);
+  const zapsano = vse.filter(s => pracovniDen(s) && !jinde.includes(s) && (idx.zaznamy.jana.get(s) || []).some(jeJaninaDovolena));
+  const dov = janaDnyDovolene(a, b);
+  if (zapsano.length) f.push({ t: `Jana má zapsané ${zapsano.length} ${dniSlovo(zapsano.length)} dovolené`, d: rozsahy(zapsano) });
+  if (dov.length) f.push({ t: `Jana vezme ${zapsano.length ? 'ještě ' : ''}${dov.length} ${dniSlovo(dov.length)} dovolené`, d: rozsahy(dov) });
+  else if (!zapsano.length && !jinde.length) f.push({ t: 'Jana nepotřebuje dovolenou', d: vse.every(s => jeVikend(s) || svatek(s)) ? 'víkendy a svátky' : '' });
+  const duvody = (o, seznam) => [...new Set(seznam.map(s => stavDne(o, s).duvod || proc(o)))];
+  if (jinde.length) f.unshift({ pozor: true, t: `Jana je ${jinde.length} ${dniSlovo(jinde.length)} jinde`, d: `${duvody('jana', jinde).join(', ')} ${rozsahy(jinde)}` });
+  for (const o of ['jakub', 'lukas']) {
+    const nemuze = vse.filter(s => !jeDostupny(o, s));
+    if (!nemuze.length) celou.push(o);
+    else f.push({ pozor: true, t: `${OSOBA[o].jmeno} má volno ${n - nemuze.length} z ${n} dní`, d: `${duvody(o, nemuze).join(', ')} ${rozsahy(nemuze)}` });
+  }
+  const matej = vse.filter(s => jeDostupny('matej', s));
+  if (matej.length === n) celou.push('matej');
+  if (celou.length) f.push({ t: `${vyjmenuj(celou.map(o => OSOBA[o].jmeno))} ${celou.length > 1 ? 'mají' : 'má'} volno celou dobu`,
+    d: [...new Set(celou.flatMap(o => vse.map(s => pruhDne(o, s)?.popis).filter(Boolean)))].join(', ') });
+  if (matej.length && matej.length < n) f.push({ t: `Matěj má volno ${matej.length} z ${n} dní`, d: rozsahy(matej) });
+  else if (!matej.length) f.push({ t: 'Matěj nemůže', d: duvody('matej', vse).join(', ') });
+  return f;
+}
+const faktaHtml = (fakta) => fakta.map(x => `<li class="${x.pozor ? 'pozor' : ''}"><b>${esc(x.t)}</b>${x.d ? `<span>${esc(x.d)}</span>` : ''}</li>`).join('');
+
+// Termín den po dni: řádek na osobu; plné = volno, světlé = víkend / svátek, obrys = jinde, šedé = nemá volno
+function prouzkyHtml(a, b) {
+  const vse = [...dny(a, b)], n = vse.length, husty = n > 16, krok = Math.ceil(n / 42);
+  let pondeli = 0;
+  const hlava = vse.map((s, i) => {
+    // u dlouhých termínů jen pondělky, jinak by se čísla nevešla
+    if (husty && (denTydne(s) !== 1 || pondeli++ % krok || i > n - n / 8)) return '<span></span>';
+    return `<span class="${svatek(s) ? 'svatek' : ''}">${husty ? '' : DNY[denTydne(s)]}<b>${husty ? fmtKratce(s).replace(' ', '\u00a0') : D(s).getUTCDate()}</b></span>`;
+  }).join('');
+  const radky = OSOBY.map(o => `<span class="kdo">${o.jmeno}</span>` + vse.map(s => {
+    const st = stavDne(o.key, s);
+    const cls = st.pryc ? 'jinde' : !st.volno ? '' : st.silne || st.duvod === 'bez práce' ? 'volno' : 'volno slabe';
+    return `<i class="${cls} o-${o.key}" data-tip="${esc(tipDne(o, s))}"></i>`;
+  }).join('')).join('');
+  const jinde = OSOBY.some(o => vse.some(s => stavDne(o.key, s).pryc));
+  return `<div class="den-po-dni${husty ? ' husty' : ''}" style="--n:${n}" role="img" aria-label="Kdo má v termínu volno den po dni, souhrn je pod tím"><span></span>${hlava}${radky}</div>
+    <p class="den-klic">Slabší barva znamená víkend nebo svátek${jinde ? ', obrys, že je jinde' : ''}.</p>`;
+}
+
+function terminyHtml() {
+  const volna = terminyDov
+    // termíny navíc oproti společnému volnu: stojí Janinu dovolenou, nebo je Jana zrovna na služební cestě
+    ? spolecnaOkna(DNES, horizont(), OKNA_MIN).filter(w => w.janaDov || w.janaSluzebne)
+    : spolecneUseky(DNES, horizont(), OKNA_MIN).map(([zacatek, konec]) => ({ zacatek, konec, delka: pocetDni(zacatek, konec), matej: [...dny(zacatek, konec)].filter(s => jeDostupny('matej', s)).length }));
+  const termin = (w) => {
+    const { zacatek: a, konec: b, delka: dl } = w, r = Math.round(Math.max(36, Math.min(76, 18 * Math.sqrt(dl))));
+    const skola = [...new Set([...dny(a, b)].flatMap(s => (idx.zaznamy.lukas.get(s) || []).filter(x => x.typ === 'skola').map(x => x.popis)))].join(', ');
+    const info = [
+      w.janaDov && `Jana ${w.janaDov} ${dniSlovo(w.janaDov)} dovolené`,
+      w.janaSluzebne && `Jana ${w.janaSluzebne} ${dniSlovo(w.janaSluzebne)} služebně`,
+      skola || 'víkend a svátky',
+      w.matej && `Matěj ${w.matej === dl ? 'celou dobu' : `${w.matej} z ${dl} dní`}`,
+    ].filter(Boolean).join(', ');
+    const uz = stav.cesty.filter(c => c.stav !== 'zamitnuta' && c.zacatek <= b && c.konec >= a).sort((x, y) => x.zacatek.localeCompare(y.zacatek));
+    return `<li>
+      <div class="obloha"><span class="${uz.length ? 'obsazeno' : ''}" style="width:${2 * r}px;height:${r}px">${dl}</span></div>
+      <div class="voda"><b>${fmtDlouze(a, b)}</b><p>${esc(info)}</p>
+        ${uz.map(c => `<button class="odkaz" data-akce="otevrit-navrh" data-id="${c.id}">${c.stav === 'potvrzena' ? 'Potvrzeno' : 'Hlasuje se'}: ${esc(c.destinace || fmtMeziDny(c.zacatek, c.konec))}</button>`).join('')}
+        <button class="btn velke${uz.length ? ' na-vode' : ' slunce'}" data-akce="navrhnout" data-od="${a}" data-do="${b}" aria-label="Navrhnout cestu ${fmtDlouze(a, b)}">Navrhnout</button></div>
+    </li>`;
+  };
+  const volba = (dov, text) => `<button data-akce="terminy" data-id="${dov ? 'dov' : 'bez'}" aria-pressed="${terminyDov === dov}">${text}</button>`;
+  return `<section class="uvod kdy">
+    <div class="obal kdy-hlava"><h1>Kdy můžeme vyrazit</h1>
+      <div class="prepinac" role="group" aria-label="Které termíny ukázat">${volba(false, 'Bez Janiny dovolené')}${volba(true, 'S dovolenou')}</div></div>
+    <p class="obal kdy-popis">${terminyDov
+      ? `Lukáš i Jakub mají volno aspoň ${OKNA_MIN} dny, Jana by si vzala dovolenou. Víkendy a filipínské svátky se do ní nepočítají.`
+      : `Jana, Jakub i Lukáš mají volno aspoň ${OKNA_MIN} dny a nikdo není na cestě. Číslo ve slunci je počet dní.`}</p>
+    ${volna.length ? `<div class="pas-terminu" data-posun="terminy-${terminyDov}"><ul>${volna.map(termin).join('')}</ul></div>`
+      : '<div class="pas-terminu prazdny"><p class="obal">V zapsaném období žádný takový termín není.</p></div>'}
+  </section>`;
+}
+
+// tlačítka u mého tipu
+const mujTipHtml = (d) => `<span class="muj-tip"><button class="odkaz" data-akce="upravit-destinaci" data-did="${d.id}">Upravit tip</button><button class="odkaz" data-akce="smazat-destinaci" data-did="${d.id}">Smazat</button></span>`;
+const jeMoje = (jmeno) => !!stav.ja && osobaZeJmena(jmeno) === stav.ja.key;
+const popisTipu = (d) => [d.detail, `tip: ${krestni(d.navrhl)}`].filter(Boolean).join(', ');
+
+// počítač a tablet: tabulka hlasování
+function tabulkaHlasu(c, dest, vede) {
+  const ostatni = OSOBY.filter(o => o.key !== stav.ja?.key);
+  return `<div class="scroll" data-posun="hlasy-${c.id}"><table class="hlasy">
+    <thead><tr><th>Destinace</th>${stav.ja ? '<th>Tvoje hvězdy</th>' : ''}${ostatni.map(o => `<th class="c">${o.jmeno}</th>`).join('')}<th class="c">Průměr</th><td></td></tr></thead>
+    <tbody>${dest.map(d => {
+      const moje = stav.ja && d.od[stav.ja.key] || 0;
+      return `<tr class="${stav.ja && !moje ? 'nehodnoceno' : ''}">
+        <th scope="row"><div><span class="vlajka" aria-hidden="true">${d.vlajka}</span><span><b>${esc(d.nazev)}</b><small>${esc(popisTipu(d))}</small>${jeMoje(d.navrhl) ? mujTipHtml(d) : ''}</span></div></th>
+        ${stav.ja ? `<td>${hvezdyHtml(d.id, moje)}</td>` : ''}
+        ${ostatni.map(o => `<td class="c">${d.od[o.key] || '–'}</td>`).join('')}
+        <td class="c"><b class="prumer">${d.hl.length ? desetinne(d.prumer) : '–'}</b><small>${d.hl.length} z 4</small></td>
+        <td class="p"><button class="btn velke${vede.includes(d) ? ' primary' : ''}" data-akce="vybrat" data-id="${c.id}" data-did="${d.id}" aria-label="Vybrat ${esc(d.nazev)}">Vybrat</button></td>
+      </tr>`;
+    }).join('')}</tbody></table></div>`;
+}
+// telefon: jedna destinace na kartě, pod ní pořadí a výběr
+function kartaHlasu(c, dest, razene, vede) {
+  const chybi = dest.findIndex(d => stav.ja && !d.od[stav.ja.key]);
+  const i = kartaDest[c.id] = Math.min(kartaDest[c.id] ?? Math.max(0, chybi), dest.length - 1), d = dest[i];
+  const moje = stav.ja && d.od[stav.ja.key] || 0;
+  return `<div class="karta-hlasu">
+      <div class="postup" role="img" aria-label="${i + 1}. destinace z ${dest.length}">${dest.map((x, k) => `<i class="${k === i ? 'ted' : stav.ja && x.od[stav.ja.key] ? 'mam' : ''}"></i>`).join('')}</div>
+      <div class="obrazek"><div class="nebe"><span aria-hidden="true">${d.vlajka || '🌍'}</span></div>
+        <div class="popis"><h4>${esc(d.nazev)}</h4><p>${esc(popisTipu(d))}</p></div></div>
+      ${stav.ja ? `${hvezdyHtml(d.id, moje)}<p class="rada">${moje ? `Tvoje hodnocení: ${moje} z 5` : 'Klepni, kolik hvězd dáváš'}</p>` : ''}
+      <div class="od-ostatnich">${OSOBY.filter(o => o.key !== stav.ja?.key).map(o => `<span>${kolecko(o)}<span>${o.jmeno}<b>${d.od[o.key] ? `${d.od[o.key]} z 5` : 'zatím nic'}</b></span></span>`).join('')}</div>
+      ${jeMoje(d.navrhl) ? mujTipHtml(d) : ''}
+      ${dest.length > 1 ? `<div class="kroky"><button class="btn velke" data-akce="karta" data-id="${c.id}" data-n="-1">Zpět</button><button class="btn velke primary" data-akce="karta" data-id="${c.id}" data-n="1">Další destinace</button></div>` : ''}
+    </div>
+    <h4 class="poradi-nadpis">Jak to vypadá</h4>
+    <ol class="poradi">${razene.map(x => `<li class="${stav.ja && !x.od[stav.ja.key] ? 'nehodnoceno' : ''}"><span class="vlajka" aria-hidden="true">${x.vlajka}</span><span class="main"><b>${esc(x.nazev)}</b><small>${x.hl.length} z 4 hlasů</small></span>
+      <b class="prumer">${x.hl.length ? desetinne(x.prumer) : '–'}</b><button class="btn velke${vede.includes(x) ? ' primary' : ''}" data-akce="vybrat" data-id="${c.id}" data-did="${x.id}" aria-label="Vybrat ${esc(x.nazev)}">Vybrat</button></li>`).join('')}</ol>`;
+}
+
+function navrhHtml(c) {
+  const dl = pocetDni(c.zacatek, c.konec), razene = destinaceCesty(c), vede = vCele(razene);
+  const poradi = poradiDest[c.id] ??= razene.map(d => d.id);
+  const misto = (d) => { const i = poradi.indexOf(d.id); return i < 0 ? 1e9 + d.id : i; };
+  const dest = [...razene].sort((a, b) => misto(a) - misto(b));
+  const mojich = dest.filter(d => jeMoje(d.navrhl)).length, volnych = MAX_DESTINACI - mojich;
+  const chybi = stav.ja ? dest.filter(d => !d.od[stav.ja.key]).length : 0;
+  const pridat = !stav.ja || !volnych ? '' : mojich
+    ? `<button class="btn velke" data-akce="pridat-destinaci" data-id="${c.id}">Přidat destinaci, zbývá ${volnych}</button>`
+    : `<button class="pridat-tip" data-akce="pridat-destinaci" data-id="${c.id}">Přidat svoji destinaci<small>můžeš navrhnout až ${MAX_DESTINACI}</small></button>`;
+  const kdoMuze = `${prouzkyHtml(c.zacatek, c.konec)}<ul class="fakta">${faktaHtml(faktaTerminu(c.zacatek, c.konec))}</ul>
+    <div class="row"><button class="btn velke" data-akce="upravit-cestu" data-id="${c.id}">Upravit termín</button><button class="btn velke" data-akce="zamitnout" data-id="${c.id}">Zamítnout</button><button class="btn velke ghost mazat" data-akce="smazat-cestu" data-id="${c.id}">Smazat</button></div>`;
+  return `<article class="plan" id="cesta-${c.id}">
+    <div class="plan-termin"><h3>${fmtDlouze(c.zacatek, c.konec)}</h3>
+      <p class="plan-popis">${dl} ${dniSlovo(dl)}, navrhuje ${esc(krestni(c.pridal))}.${c.poznamka ? ` „${esc(c.poznamka)}“` : ''}</p>
+      ${UZKE.matches ? '' : kdoMuze}</div>
+    <div class="plan-hlasy">
+      ${dest.length ? `<div class="plan-stav"><p>${vede.length ? `<b>${vede.length > 1 ? 'Vedou' : 'Vede'} ${esc(vyjmenuj(vede.map(d => d.nazev)))}.</b> ` : 'Zatím nikdo nehodnotil. '}${!stav.ja ? '' : chybi ? `Od tebe chybí ${chybi} hodnocení.` : 'Máš ohodnoceno všechno.'}</p>${mojich ? pridat : ''}</div>
+        ${UZKE.matches ? kartaHlasu(c, dest, razene, vede) : tabulkaHlasu(c, dest, vede)}` : '<p class="empty">Zatím žádná destinace, hlasovat není o čem.</p>'}
+      ${mojich ? '' : pridat}
+    </div>
+    ${UZKE.matches ? `<details data-rozbal="kdo-${c.id}"><summary>Kdo může jet a úpravy termínu</summary>${kdoMuze}</details>` : ''}
+  </article>`;
+}
+
+// jak se o uzavřeném termínu hlasovalo
+function jakSeHlasovalo(c) {
+  const dest = destinaceCesty(c);
+  return dest.length ? `<details data-rozbal="hlasy-${c.id}"><summary>Jak se hlasovalo</summary><ul class="vysledky">${dest.map(d =>
+    `<li><b>${esc(d.zeme)}${d.detail ? `, ${esc(d.detail)}` : ''}</b> ${d.hl.length ? `průměr ${desetinne(d.prumer)} (${d.hl.map(h => `${esc(krestni(h.kdo))} ${h.hodnoceni}`).join(', ')})` : 'bez hlasů'}</li>`).join('')}</ul></details>` : '';
+}
+function potvrzenaHtml(c) {
+  const dl = pocetDni(c.zacatek, c.konec);
+  return `<article class="potvrzena" id="cesta-${c.id}">
+    <div class="zapad" aria-hidden="true"><i></i>${PALMA}</div>
+    <div class="potvrzena-text"><h3>${esc(c.destinace || 'Potvrzená cesta')}</h3>
+      <p>${fmtDlouze(c.zacatek, c.konec)}, ${dl} ${dniSlovo(dl)}.${c.poznamka ? ` ${esc(c.poznamka)}` : ''}</p>
+      <ul class="fakta">${faktaHtml(faktaTerminu(c.zacatek, c.konec))}</ul>${jakSeHlasovalo(c)}
+      <div class="row"><button class="btn velke na-vode" data-akce="vratit" data-id="${c.id}">Vrátit do hlasování</button><button class="btn velke na-vode" data-akce="upravit-cestu" data-id="${c.id}">Upravit termín</button><button class="btn velke na-vode" data-akce="smazat-cestu" data-id="${c.id}">Smazat</button></div>
+    </div></article>`;
+}
+function zamitnutaHtml(c) {
+  const dl = pocetDni(c.zacatek, c.konec);
+  return `<article class="zamitnuta" id="cesta-${c.id}"><div class="main"><b>${fmtDlouze(c.zacatek, c.konec)}</b><span>${dl} ${dniSlovo(dl)}, tip: ${esc(krestni(c.pridal))}${c.poznamka ? `. ${esc(c.poznamka)}` : ''}</span>${jakSeHlasovalo(c)}</div>
+    <div class="row"><button class="btn velke" data-akce="vratit" data-id="${c.id}">Vrátit do hlasování</button><button class="btn velke ghost mazat" data-akce="smazat-cestu" data-id="${c.id}">Smazat</button></div></article>`;
+}
+
 function viewCesty() {
-  const prumer = (hl) => hl.length ? hl.reduce((a, h) => a + h.hodnoceni, 0) / hl.length : 0;
-  const ja = stav.ja;
-  const jeMoje = (jmeno) => ja && osobaZeJmena(jmeno) === ja.key;
-  const krestni = (jmeno) => (jmeno || '').split(' ')[0] || '—';
-
-  const karta = (c) => {
-    const delka = pocetDni(c.zacatek, c.konec);
-    const janaDov = janaPotrebuje(c.zacatek, c.konec, c.stav === 'potvrzena' ? c.id : null);
-    const kdoNemuze = RODINA_DOMA.filter(o => o !== 'jana').filter(o => [...dny(c.zacatek, c.konec)].some(s => !jeDostupny(o, s)));
-    const janaSluzebne = [...dny(c.zacatek, c.konec)].filter(s => stavDne('jana', s).typ === 'sluzebni').length;
-    const matejDny = [...dny(c.zacatek, c.konec)].filter(s => jeDostupny('matej', s)).length;
-    const stavPill = c.stav === 'potvrzena' ? '<span class="pill green">potvrzeno</span>'
-      : c.stav === 'zamitnuta' ? '<span class="pill grey">zamítnuto</span>' : '<span class="pill blue">návrh</span>';
-    const otevrena = c.stav === 'navrh';
-
-    // varianty destinací seřazené podle průměru hvězdiček
-    const varianty = stav.destinace.filter(d => d.cesta_id === c.id).map(d => {
-      const hl = stav.hlasy.filter(h => h.destinace_id === d.id);
-      return { ...d, hl, prumer: prumer(hl) };
-    }).sort((a, b) => b.prumer - a.prumer || b.hl.length - a.hl.length || a.id - b.id);
-    const mojich = varianty.filter(d => jeMoje(d.navrhl)).length;
-    const vitez = varianty.find(d => d.hl.length);
-
-    const radek = (d, i) => {
-      const muj = ja && d.hl.find(h => osobaZeJmena(h.kdo) === ja.key);
-      const ostatni = d.hl.filter(h => !ja || osobaZeJmena(h.kdo) !== ja.key)
-        .map(h => { const o = OSOBA[osobaZeJmena(h.kdo)]; return `<span title="${esc(h.kdo)}"><span class="dot" style="background:${o?.barva || '#999'};display:inline-block;width:7px;height:7px"></span> ${esc(o?.jmeno || krestni(h.kdo))} ${'★'.repeat(h.hodnoceni)}</span>`; }).join('');
-      const vybrana = c.stav === 'potvrzena' && c.destinace && c.destinace.startsWith(d.zeme);
-      return `<div class="varianta${d === vitez && otevrena ? ' vede' : ''}${vybrana ? ' vybrana' : ''}">
-        <div class="poradi">${d.hl.length ? i + 1 : '·'}</div>
-        <div class="main">
-          <div class="zeme">${esc(d.zeme)}${d.detail ? ` <span class="detail">${esc(d.detail)}</span>` : ''}${d === vitez && otevrena ? ' <span class="pill green">vede</span>' : ''}${vybrana ? ' <span class="pill green">vybráno</span>' : ''}</div>
-          <div class="kdo">navrhl(a) ${esc(OSOBA[osobaZeJmena(d.navrhl)]?.jmeno || krestni(d.navrhl))}${ostatni ? ' · ' : ''}<span class="ostatni">${ostatni}</span></div>
-        </div>
-        ${otevrena && ja ? `<div class="hvezdy" title="Tvoje hodnocení">${[1, 2, 3, 4, 5].map(n => `<button data-akce="hlas" data-did="${d.id}" data-n="${n}" class="${muj && n <= muj.hodnoceni ? 'on' : ''}" title="${n} z 5">★</button>`).join('')}</div>` : ''}
-        <div class="skore-d"><b>${d.hl.length ? d.prumer.toFixed(1).replace('.', ',') : '–'}</b><small>${d.hl.length} z 4</small></div>
-        <div class="akce-d">
-          ${otevrena ? `<button class="btn small" data-akce="vybrat" data-id="${c.id}" data-did="${d.id}" title="Vybrat tuto destinaci a potvrdit cestu">✓ Vybrat</button>` : ''}
-          ${otevrena && jeMoje(d.navrhl) ? `<button class="btn small ghost" data-akce="upravit-destinaci" data-did="${d.id}" title="Upravit detail">✎</button><button class="btn small ghost" data-akce="smazat-destinaci" data-did="${d.id}" title="Smazat můj návrh">🗑</button>` : ''}
-        </div>
-      </div>`;
-    };
-
-    return `
-      <div class="cesta ${c.stav}" id="cesta-${c.id}">
-        <div class="hlava">
-          <div>
-            <div class="nazev">${c.stav === 'potvrzena' && c.destinace ? esc(c.destinace) + ' · ' : ''}${fmtRozsah(c.zacatek, c.konec)} ${stavPill}</div>
-            <div class="info">${delka} ${dniSlovo(delka)} · termín navrhl(a) ${esc(krestni(c.pridal))}</div>
-            <div class="row" style="margin-top:6px">
-              ${janaDov ? `<span class="pill orange">Jana: ${janaDov} ${dniSlovo(janaDov)} dovolené</span>` : '<span class="pill green">Jana bez dovolené</span>'}
-              ${janaSluzebne ? `<span class="pill red">Jana ${janaSluzebne} ${dniSlovo(janaSluzebne)} na služební cestě</span>` : ''}
-              ${kdoNemuze.map(o => `<span class="pill red">${OSOBA[o].jmeno} nemá celou dobu volno</span>`).join('')}
-              ${matejDny ? `<span class="pill blue">Matěj volno ${matejDny === delka ? 'celou dobu' : matejDny + ' z ' + delka + ' dní'}</span>` : ''}
-            </div>
-            ${c.poznamka ? `<div class="info" style="margin-top:6px;color:var(--text)">${esc(c.poznamka)}</div>` : ''}
-          </div>
-        </div>
-        <div class="varianty">
-          <div class="row" style="margin-bottom:6px">
-            <b style="font-size:.85rem">Destinace</b>
-            <span style="font-size:.75rem;color:var(--muted)">každý navrhne až ${MAX_DESTINACI}, všichni hodnotí 1–5 ★</span>
-            <div class="spacer"></div>
-            ${otevrena && ja ? (mojich < MAX_DESTINACI
-              ? `<button class="btn small primary" data-akce="pridat-destinaci" data-id="${c.id}">+ Moje destinace (${mojich}/${MAX_DESTINACI})</button>`
-              : `<span class="pill grey">máš ${MAX_DESTINACI}/${MAX_DESTINACI} návrhy</span>`) : ''}
-          </div>
-          ${varianty.length ? varianty.map(radek).join('') : '<div class="empty">Zatím žádná destinace – přidej svoje tipy.</div>'}
-        </div>
-        <div class="row" style="margin-top:10px">
-          ${otevrena ? `<button class="btn small" data-akce="zamitnout" data-id="${c.id}">Zamítnout termín</button>` : `<button class="btn small" data-akce="vratit" data-id="${c.id}">Vrátit mezi návrhy</button>`}
-          <div class="spacer"></div>
-          <button class="btn small ghost" data-akce="upravit-cestu" data-id="${c.id}">✎ Termín</button>
-          <button class="btn small ghost" data-akce="smazat-cestu" data-id="${c.id}">🗑</button>
-        </div>
-      </div>`;
-  };
-
-  const navrhy = stav.cesty.filter(c => c.stav === 'navrh').sort((a, b) => a.zacatek.localeCompare(b.zacatek));
-  const potvrzene = stav.cesty.filter(c => c.stav === 'potvrzena').sort((a, b) => a.zacatek.localeCompare(b.zacatek));
-  const zamitnute = stav.cesty.filter(c => c.stav === 'zamitnuta');
-
-  // nabídka termínů: nadcházející společné volno Jany, Jakuba i Lukáše (od 3 dní)
-  const terminy = spolecneUseky(DNES, horizont(), OKNA_MIN).slice(0, 8);
-  const terminHtml = ([a, b]) => {
-    const dl = pocetDni(a, b);
-    const prekryv = stav.cesty.filter(c => c.stav !== 'zamitnuta' && c.zacatek <= b && c.konec >= a);
-    const matej = [...dny(a, b)].filter(s => jeDostupny('matej', s)).length;
-    const popis = [...new Set([...dny(a, b)].flatMap(s => (idx.zaznamy.lukas.get(s) || []).filter(r => r.typ === 'skola').map(r => r.popis)))].join(', ');
-    return `<div class="termin">
-      <div class="delka">${dl}<small>${dniSlovo(dl)}</small></div>
-      <div class="main">
-        <div class="t">${fmtRozsah(a, b)}</div>
-        <div class="d">${esc(popis) || 'víkend / svátky'}${matej ? ` · Matěj volno ${matej === dl ? 'celou dobu' : matej + ' z ' + dl + ' dní'}` : ''}</div>
-        ${prekryv.length ? `<div class="d">už navrženo: ${prekryv.map(c => esc(nazevCesty(c))).join(', ')}</div>` : ''}
-      </div>
-      <button class="btn small${prekryv.length ? '' : ' primary'}" data-akce="navrhnout" data-od="${a}" data-do="${b}">Navrhnout</button>
+  const cesty = (s) => stav.cesty.filter(c => c.stav === s).sort((a, b) => a.zacatek.localeCompare(b.zacatek));
+  const navrhy = cesty('navrh'), potvrzene = cesty('potvrzena'), zamitnute = cesty('zamitnuta');
+  return `${terminyHtml()}
+    <div class="obal cesty">
+      <div class="nadpis"><h2>Hlasujeme</h2><button class="btn velke primary" data-akce="navrhnout">Navrhnout jiný termín</button></div>
+      ${navrhy.length ? `${navrhy.map(navrhHtml).join('')}<p class="vysvetleni">Každý navrhne až ${MAX_DESTINACI} destinace a všichni hodnotí všechny. ${stav.ja ? 'Podbarvené ještě nemají tvoje hodnocení. ' : ''}<b>Vybrat</b> potvrdí cestu, zapíše ji do kalendáře a Janě odečte dovolenou.</p>`
+        : '<p class="empty">Teď se o ničem nehlasuje. Vyber termín nahoře, nebo navrhni vlastní.</p>'}
+      ${potvrzene.length ? `<div class="nadpis"><h2>Potvrzeno</h2></div>${potvrzene.map(potvrzenaHtml).join('')}` : ''}
+      ${zamitnute.length ? `<div class="nadpis"><h2>Zamítnuté</h2></div>${zamitnute.map(zamitnutaHtml).join('')}` : ''}
     </div>`;
-  };
-  return `
-    <div class="panel">
-      <h2>Volné termíny pro celou rodinu</h2>
-      <div class="sub">Podle kalendáře: Jana, Jakub i Lukáš mají volno (bez dovolené navíc) alespoň ${OKNA_MIN} dny a nikdo není na cestě. Klikni na <b>Navrhnout</b> a termín se předvyplní – stačí přidat svoje tipy na destinace.</div>
-      <div class="terminy">${terminy.length ? terminy.map(terminHtml).join('') : '<div class="empty">V zapsaném období žádný takový termín není. Delší okna, kdy by si Jana vzala dovolenou, najdeš v záložce Společná volna.</div>'}</div>
-    </div>
-    <div class="panel">
-      <div class="row" style="margin-bottom:6px">
-        <h2>Návrhy cest</h2><div class="spacer"></div>
-        <button class="btn primary" data-akce="navrhnout">+ Navrhnout termín</button>
-      </div>
-      <div class="sub">Ke každému termínu navrhne každý až ${MAX_DESTINACI} destinace (státy) a všichni hodnotí všechny destinace 1–5 hvězdičkami. Destinace jsou seřazené podle průměru. <b>✓ Vybrat</b> potvrdí cestu s danou destinací, zapíše ji do kalendáře a Janě odečte dovolenou.</div>
-      ${navrhy.length ? navrhy.map(karta).join('') : '<div class="empty">Zatím žádné návrhy. Termín vyber z nabídky výše nebo v záložce Společná volna.</div>'}
-    </div>
-    ${potvrzene.length ? `<div class="panel"><h2 style="margin-bottom:12px">Potvrzené cesty</h2>${potvrzene.map(karta).join('')}</div>` : ''}
-    ${zamitnute.length ? `<div class="panel"><h2 style="margin-bottom:12px">Zamítnuté</h2>${zamitnute.map(karta).join('')}</div>` : ''}`;
 }
 
 // ── Janina dovolená ──
 let janaRok = Number(DNES.slice(0, 4)) < 2027 ? 2027 : Number(DNES.slice(0, 4));
+// delší volno (hlavně léto) se nevyplatí brát celé, nabídne se z něj část
+const VYPLATI_MAX = 31;
 function viewJana() {
-  const narok = narokJany();
-  const vsechny = janaDovolenaRok(janaRok);
-  const cerpano = [...vsechny].filter(s => s < DNES).length;
-  const planovano = vsechny.size - cerpano;
-  const zbyva = narok - vsechny.size;
-  const zaznamy = stav.volno.filter(r => jeJaninaDovolena(r) && r.zacatek <= `${janaRok}-12-31` && r.konec >= `${janaRok}-01-01`)
+  const narok = narokJany(), rok = String(janaRok);
+  const vsechny = [...janaDovolenaRok(janaRok)].sort();
+  const cerpano = vsechny.filter(s => s < DNES).length, planovano = vsechny.length - cerpano, zbyva = narok - vsechny.length;
+  const zaznamy = stav.volno.filter(r => jeJaninaDovolena(r) && r.zacatek <= `${rok}-12-31` && r.konec >= `${rok}-01-01`)
     .sort((a, b) => a.zacatek.localeCompare(b.zacatek));
   const roky = [...new Set([janaRok - 1, janaRok, janaRok + 1, ...stav.volno.filter(r => r.osoba === 'jana').map(r => Number(r.zacatek.slice(0, 4)))])].sort();
-  const pct = (n) => Math.max(0, Math.min(100, n / Math.max(narok, 1) * 100));
-  return `
-    <div class="row">
-      <h2>Janina dovolená</h2>
-      <select data-akce="jana-rok">${roky.map(r => `<option${r === janaRok ? ' selected' : ''}>${r}</option>`).join('')}</select>
-      <div class="spacer"></div>
-      <button class="btn primary" data-akce="pridat-volno" data-osoba="jana" data-typ="dovolena">+ Přidat dovolenou</button>
-    </div>
-    <div class="kpi-grid">
-      <div class="kpi-card"><div class="kpi-label">Nárok ${janaRok}</div><div class="kpi-value">${narok}</div><div class="kpi-sub">pracovních dnů · <a href="#" data-akce="narok">změnit</a></div></div>
-      <div class="kpi-card"><div class="kpi-label">Vyčerpáno</div><div class="kpi-value blue">${cerpano}</div><div class="kpi-sub">dny před dneškem</div></div>
-      <div class="kpi-card"><div class="kpi-label">Naplánováno</div><div class="kpi-value orange">${planovano}</div><div class="kpi-sub">budoucí dovolená</div></div>
-      <div class="kpi-card"><div class="kpi-label">Zbývá</div><div class="kpi-value ${zbyva < 0 ? 'red' : 'green'}">${zbyva}</div><div class="kpi-sub">${zbyva < 0 ? 'přečerpáno!' : 'k naplánování'}</div></div>
-    </div>
-    <div class="panel">
-      <div class="progress-track">
-        <div style="width:${pct(cerpano)}%;background:var(--blue)"></div>
-        <div style="width:${pct(planovano)}%;background:var(--orange)"></div>
+  const kolik = Math.abs(zbyva);
+  const nadpis = zbyva < 0 ? `${dniSlovo(kolik)} dovolené přes nárok<br>v roce ${rok}` : `${dniSlovo(kolik)} dovolené Janě<br>${kolik > 1 && kolik < 5 ? 'zbývají' : 'zbývá'} na rok ${rok}`;
+
+  // políčko = jeden pracovní den nároku; zapsané dny v pořadí, co je přes nárok, je červené
+  const policka = Array.from({ length: Math.max(narok, vsechny.length) }, (_, i) => {
+    const s = vsechny[i], r = s && hlavniZaznam('jana', s);
+    return `<i class="${!s ? '' : i >= narok ? 'pres' : s < DNES ? 'cerpano' : 'zapsano'}"${s ? ` data-tip="${esc(`${DNY[denTydne(s)]} ${fmt(s)}: ${r?.popis || 'dovolená'}`)}"` : ''}></i>`;
+  }).join('');
+  const klic = [cerpano && `<span><i class="cerpano"></i>${cerpano} ${kolikSlovo(cerpano, 'vyčerpaný', 'vyčerpané', 'vyčerpaných')}</span>`,
+    planovano && `<span><i class="zapsano"></i>${planovano} ${kolikSlovo(planovano, 'naplánovaný', 'naplánované', 'naplánovaných')}</span>`,
+    zbyva > 0 && `<span><i></i>${zbyva} ${kolikSlovo(zbyva, 'volný', 'volné', 'volných')}</span>`,
+    zbyva < 0 && `<span><i class="pres"></i>z toho ${kolik} přes nárok</span>`].filter(Boolean).join('');
+
+  // kde se dovolená vyplatí: Lukáš i Jakub mají volno a na Janiny dny v tomhle roce ještě stačí nárok
+  const okna = spolecnaOkna(DNES, horizont(), OKNA_MIN).filter(w => w.janaDov && !w.janaSluzebne && w.zacatek <= `${rok}-12-31` && w.konec >= `${rok}-01-01`);
+  const stoji = (w) => janaDnyDovolene(w.zacatek, w.konec).filter(s => s.startsWith(rok)).length;
+  const vyplati = okna.filter(w => w.delka <= VYPLATI_MAX && stoji(w) <= zbyva), dlouha = zbyva > 0 ? okna.filter(w => w.delka > VYPLATI_MAX) : [];
+  const sloupcu = Math.max(16, ...vyplati.map(w => w.delka));
+  const poznamka = (w) => {
+    const zapsano = [...dny(w.zacatek, w.konec)].filter(s => vsechny.includes(s)).length;
+    const skola = [...new Set([...dny(w.zacatek, w.konec)].flatMap(s => (idx.zaznamy.lukas.get(s) || []).filter(x => x.typ === 'skola').map(x => x.popis)))].join(', ');
+    return [skola, zapsano && `navíc k ${zapsano} ${zapsano === 1 ? 'zapsanému dni' : 'zapsaným dnům'}`, w.matej && `Matěj ${w.matej === w.delka ? 'celou dobu' : `${w.matej} z ${w.delka} dní`}`].filter(Boolean).join(', ');
+  };
+  const navrhnout = (w) => `<button class="btn velke" data-akce="navrhnout" data-od="${w.zacatek}" data-do="${w.konec}" aria-label="Navrhnout cestu ${fmtDlouze(w.zacatek, w.konec)}">Navrhnout</button>`;
+  return `<section class="uvod dovolena"><div class="obal">
+      <div class="dov-hlava">
+        <div class="dov-kolik"><span class="cislo${zbyva < 0 ? ' pres' : ''}">${kolik}</span><div><h1>${nadpis}</h1>
+          <p>Nárok ${narok} ${kolikSlovo(narok, 'pracovní den', 'pracovní dny', 'pracovních dnů')}, <button class="odkaz" data-akce="narok">změnit</button></p></div></div>
+        <div class="dov-akce"><label>Rok <select data-akce="jana-rok">${roky.map(r => `<option${r === janaRok ? ' selected' : ''}>${r}</option>`).join('')}</select></label>
+          <button class="btn velke slunce" data-akce="pridat-volno" data-osoba="jana" data-typ="dovolena">Přidat dovolenou</button></div>
       </div>
-      <div class="legend" style="margin-top:8px">
-        <span><i style="background:var(--blue)"></i>vyčerpáno</span><span><i style="background:var(--orange)"></i>naplánováno</span><span><i style="background:var(--border)"></i>zbývá</span>
-      </div>
-    </div>
-    <div class="panel">
-      <h2>Dovolená v roce ${janaRok}</h2>
-      <div class="sub">Počítají se jen pracovní dny. Víkendy a svátky na Filipínách dovolenou nesnižují.</div>
-      <div class="list">
-        ${zaznamy.length ? zaznamy.map(r => {
-          const n = [...dny(r.zacatek, r.konec)].filter(s => s.startsWith(janaRok + '-') && pracovniDen(s)).length;
-          return `<div class="item">
-            <span class="dot" style="background:var(--jana)"></span>
-            <div class="main"><div class="t">${r.typ === 'cesta' ? 'Soukromá cesta: ' : ''}${esc(r.popis || (r.typ === 'cesta' ? '' : 'Dovolená'))}</div><div class="d">${fmtRozsah(r.zacatek, r.konec)}${r.cesta_id ? ' · z potvrzené cesty' : ''}</div></div>
-            <span class="pill ${r.konec < DNES ? 'blue' : 'orange'}">${n} ${dniSlovo(n)}</span>
-            ${r.cesta_id ? '' : `<button class="btn small ghost" data-akce="upravit-volno" data-id="${r.id}">✎</button><button class="btn small ghost" data-akce="smazat-volno" data-id="${r.id}">🗑</button>`}
-          </div>`;
-        }).join('') : '<div class="empty">V tomto roce zatím žádná dovolená.</div>'}
-      </div>
+      <div class="policka" style="--n:${Math.max(narok, vsechny.length, 1)}" role="img" aria-label="Z ${narok} dní nároku ${cerpano} vyčerpaných, ${planovano} naplánovaných">${policka}</div>
+      <div class="policka-klic">${klic}</div>
+    </div></section>
+    <div class="obal cesty">
+      <div class="nadpis"><h2>Dovolená v roce ${rok}</h2></div>
+      ${zaznamy.length ? `<ul class="dov-seznam">${zaznamy.map(r => {
+        const n = [...dny(r.zacatek, r.konec)].filter(s => s.startsWith(rok) && pracovniDen(s)).length;
+        const nazev = r.typ === 'cesta' ? `Soukromá cesta${r.popis ? `: ${r.popis}` : ''}` : r.popis || 'Dovolená';
+        return `<li><div class="main"><b>${esc(nazev)}</b><span>${fmtDlouze(r.zacatek, r.konec)}${r.konec < DNES ? ', vyčerpáno' : ''}</span></div>
+          <b class="n">${n} ${dniSlovo(n)}</b>
+          <div class="row">${r.cesta_id ? `<button class="btn velke" data-akce="otevrit-navrh" data-id="${r.cesta_id}">Otevřít cestu</button>`
+            : `<button class="btn velke" data-akce="upravit-volno" data-id="${r.id}">Upravit</button><button class="btn velke ghost mazat" data-akce="smazat-volno" data-id="${r.id}">Smazat</button>`}</div></li>`;
+      }).join('')}</ul>` : '<p class="empty">V tomto roce zatím žádná dovolená.</p>'}
+      <div class="nadpis"><h2>Kde se dovolená vyplatí</h2></div>
+      <p class="vysvetleni">Termíny, kdy mají Lukáš i Jakub volno a Janě na ně stačí nárok. Víkendy a filipínské svátky se do dovolené nepočítají.</p>
+      ${vyplati.length ? `<ul class="vyplati">${vyplati.map(w => `<li><div class="main"><b>${fmtDlouze(w.zacatek, w.konec)}</b><span>${esc(poznamka(w))}</span></div>
+        <div class="pomer" style="--n:${sloupcu}" role="img" aria-label="${w.janaDov} ${dniSlovo(w.janaDov)} dovolené, ${w.delka} ${dniSlovo(w.delka)} volna">${Array.from({ length: w.delka }, (_, i) => `<i class="${i < w.janaDov ? 'dov' : ''}"></i>`).join('')}</div>
+        <div class="cena"><b>${w.janaDov} ${dniSlovo(w.janaDov)} dovolené</b>${w.delka} ${dniSlovo(w.delka)} volna</div>${navrhnout(w)}</li>`).join('')}</ul>` : dlouha.length ? '' : `<p class="empty">V roce ${rok} teď žádný takový termín není.</p>`}
+      ${dlouha.length ? `<ul class="vyplati">${dlouha.map(w => `<li><div class="main"><b>${fmtDlouze(w.zacatek, w.konec)}</b><span>${esc(poznamka(w))}</span></div>
+        <div class="cena siroka"><b>Stačí si vybrat část</b>celých ${w.delka} dní by stálo ${w.janaDov} ${dniSlovo(w.janaDov)} dovolené</div>${navrhnout(w)}</li>`).join('')}</ul>` : ''}
     </div>`;
 }
 
@@ -1846,17 +2042,12 @@ async function zmenStavCesty(c, novy, destinace = null) {
 document.getElementById('tabs').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-view]');
   if (!b) return;
+  srovnejDestinace();
   stav.view = b.dataset.view;
   try { localStorage.setItem('planovac-view', stav.view); } catch (_) {}
   prekresli();
   window.scrollTo(0, 0);
 });
-// telefon: nabídka Víc, zavře se výběrem záložky, klepnutím jinam i klávesou Esc
-const vice = document.getElementById('vice');
-const otevriVice = (ano) => { document.getElementById('vice-menu').classList.toggle('otevrene', ano); vice.setAttribute('aria-expanded', ano); };
-document.addEventListener('click', (e) => otevriVice(vice.contains(e.target) && vice.getAttribute('aria-expanded') === 'false'));
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') otevriVice(false); });
-
 // ── Bublina s detailem dne v kalendáři ──
 const bublina = document.createElement('div');
 bublina.className = 'bublina';
@@ -1900,7 +2091,6 @@ app.addEventListener('click', async (e) => {
   const el = e.target.closest('[data-akce]');
   if (!el || el.tagName === 'SELECT' || el.tagName === 'INPUT') return;
   const a = el.dataset.akce, id = el.dataset.id;
-  if (el.tagName === 'A') e.preventDefault();
   if (a === 'prehled-posun') { prehledOd = el.dataset.od || null; prekresli(); }
   else if (a === 'prehled-rok') { prehledRok = !prehledRok; prekresli(); }
   else if (a === 'kal-posun') { kalPosun(Number(el.dataset.n)); prekresli(); }
@@ -1930,7 +2120,14 @@ app.addEventListener('click', async (e) => {
   else if (a === 'zamitnout') proved(() => zmenStavCesty(najdi(stav.cesty, id), 'zamitnuta'));
   else if (a === 'vratit') proved(() => zmenStavCesty(najdi(stav.cesty, id), 'navrh'));
   else if (a === 'pridat-destinaci') otevriDestinaci(Number(id));
+  else if (a === 'terminy') { terminyDov = id === 'dov'; prekresli(); }
+  else if (a === 'karta') {
+    const pocet = stav.destinace.filter(d => String(d.cesta_id) === id).length;
+    kartaDest[id] = (kartaDest[id] + Number(el.dataset.n) + pocet) % pocet;
+    prekresli();
+  }
   else if (a === 'otevrit-navrh') {
+    if (stav.view !== 'cesty') srovnejDestinace();
     stav.view = 'cesty';
     try { localStorage.setItem('planovac-view', stav.view); } catch (_) {}
     prekresli();
@@ -2004,6 +2201,8 @@ async function nacti(s) {
       ja.setAttribute('aria-label', ja.title);
       ja.hidden = false;
     }
+    // zrušená záložka Společná volna → stejné termíny jsou v Cestách pod „S dovolenou“
+    try { if (localStorage.getItem('planovac-view') === 'okna') { localStorage.setItem('planovac-view', 'cesty'); terminyDov = true; } } catch (_) {}
     try { const v = localStorage.getItem('planovac-view'); if (v && document.querySelector(`#tabs [data-view="${v}"]`)) stav.view = v; } catch (_) {}
     prekresli();
   } catch (e) {
