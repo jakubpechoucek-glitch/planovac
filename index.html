@@ -4,180 +4,308 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Plánovač — rodinné volno</title>
+  <meta name="theme-color" content="#0e4a4c">
+  <!-- stejná dvojice písem jako na Rozcestníku -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- společné přihlášení rodiny (Rozcestník) -->
   <script src="/rozcestnik/vendor/supabase-js-2.45.4.js"></script>
   <script src="/rozcestnik/auth.js"></script>
   <style>
     .auth-ceka body { visibility: hidden; }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
 
+    /* ── Barvy: laguna a slunce (stejné jako dlaždice Plánovače na Rozcestníku) ── */
     :root {
-      --bg: #f4f5f7;
+      color-scheme: light;
+      --bg: #f3f6f4;
       --card: #ffffff;
-      --border: #e5e7eb;
-      --text: #111827;
-      --muted: #6b7280;
-      --green: #16a34a;
-      --green-bg: #dcfce7;
-      --orange: #ea580c;
-      --orange-bg: #ffedd5;
-      --blue: #2563eb;
-      --blue-bg: #dbeafe;
-      --red: #dc2626;
-      --red-bg: #fee2e2;
-      --radius: 12px;
-      --shadow: 0 1px 4px rgba(0,0,0,.08);
+      --border: #dfe5e2;
+      --border-silny: #b9c6c2;
+      --text: #10302f;
+      --muted: #566a68;
+      --green: #1b6b45;  --green-bg: #dff2e6;
+      --orange: #8a4b00; --orange-bg: #ffecd0;
+      --blue: #2746bd;   --blue-bg: #e5eafb;
+      --red: #b3341a;    --red-bg: #fbe6e0;
+      --radius: 14px;
+      --shadow: none;
 
-      /* barvy osob */
-      --lukas: #2563eb;
-      --matej: #7c3aed;
-      --jana:  #db2777;
-      --jakub: #0891b2;
-      --spolecne: #16a34a;
-      --cesta: #ea580c;
+      --laguna: #0e4a4c;      /* hlavička */
+      --more: #0a3a3d;        /* pás pod obzorem, bubliny */
+      --na-lagune: #e3f6f4;
+      --na-lagune-tlum: #a9cfcb;
+      --slunce: #ffb347;      /* společné volno, výzvy */
+      --slunce-tmave: #f58f29;
+      --na-slunci: #10302f;
+      --svitani: #ffe2b3;     /* podbarvení společných dnů */
+      --akce: #0e4a4c;        /* hlavní tlačítka */
+      --na-akci: #ffffff;
+      --vikend: #e9eeeb;
+      --hvezda: #b86a00;
+
+      /* barvy osob (rozlišitelné i při barvosleposti) a text na nich */
+      --jana:  #b01b55;  --na-jana:  #ffffff;
+      --jakub: #009688;  --na-jakub: #00201c;  --jakub-svetla: #b4e0da;
+      --lukas: #2746bd;  --na-lukas: #ffffff;
+      --matej: #ad72e8;  --na-matej: #1d0b33;
+      --spolecne: #ffb347;
+      --cesta: #0e4a4c;  --na-ceste: #ffffff;
+
+      --patkove: Fraunces, Georgia, serif;
+      --bezpatkove: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #0b1f20;
+        --card: #0f2a2b;
+        --border: #24484a;
+        --border-silny: #3b6264;
+        --text: #e6f2f0;
+        --muted: #a3bfbb;
+        --green: #8ed8ae;  --green-bg: #14402d;
+        --orange: #ffcf8a; --orange-bg: #453212;
+        --blue: #aebdff;   --blue-bg: #1f2f63;
+        --red: #ff9c86;    --red-bg: #4a221a;
+        --laguna: #0d4245;
+        --more: #062324;
+        --svitani: #54401a;
+        --akce: #ffb347;
+        --na-akci: #10302f;
+        --vikend: #183a3b;
+        --hvezda: #ffb347;
+        --jana:  #d23a72;
+        --jakub: #2bb3a2;  --jakub-svetla: #2a6a64;
+        --lukas: #4a6ae8;
+        --matej: #b483ec;
+        --cesta: #a9cfcb;  --na-ceste: #0a2c2e;
+      }
     }
 
+    html { -webkit-text-size-adjust: 100%; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-family: var(--bezpatkove);
       background: var(--bg);
       color: var(--text);
+      line-height: 1.45;
       min-height: 100vh;
     }
+    .obal { max-width: 1240px; margin: 0 auto; padding-inline: clamp(16px, 3vw, 32px); }
+    h2 { font-family: var(--patkove); font-weight: 600; letter-spacing: -.01em; }
+    a { color: var(--akce); }
+    :focus-visible { outline: 3px solid var(--slunce); outline-offset: 2px; }
+    .ikona { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
-    /* ── Header ── */
-    header {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 16px 24px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    header h1 { font-size: 1.15rem; font-weight: 700; }
-    .header-meta { margin-top: 4px; font-size: .8rem; color: var(--muted); }
-    .header-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-    .btn-back {
-      background: none; border: 1px solid var(--border); border-radius: 8px;
-      padding: 5px 10px; font-size: .75rem; color: var(--muted);
-      text-decoration: none; white-space: nowrap;
-    }
-    .btn-back:hover { background: var(--bg); }
-    @media (max-width: 560px) { header { padding: 14px 16px; } }
+    /* ── Lišta: značka, záložky, Rozcestník ── */
+    header.lista { background: var(--laguna); color: var(--na-lagune); position: sticky; top: 0; z-index: 20; }
+    header.lista .obal { display: flex; align-items: center; gap: 24px; min-height: 68px; }
+    .znacka { display: flex; align-items: center; gap: 10px; font: 600 1.45rem/1 var(--patkove); color: #fff; }
+    .znacka svg { width: 28px; height: 28px; }
+    .lista-vpravo { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+    .btn-back { color: var(--na-lagune-tlum); font-size: .9rem; text-decoration: none; padding: 10px 0; white-space: nowrap; }
+    .btn-back:hover { color: #fff; }
 
-    /* ── Záložky ── */
-    nav.tabs {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      gap: 4px;
-      padding: 0 16px;
-      overflow-x: auto;
-      position: sticky; top: 0; z-index: 5;
-    }
+    nav.tabs { display: flex; gap: 2px; -webkit-tap-highlight-color: transparent; }
     nav.tabs button {
-      background: none; border: none; border-bottom: 2px solid transparent;
-      padding: 12px 12px 10px; font: inherit; font-size: .85rem; font-weight: 600;
-      color: var(--muted); cursor: pointer; white-space: nowrap;
+      display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 14px;
+      background: none; border: none; border-radius: 22px;
+      font: inherit; font-size: .92rem; font-weight: 600; color: var(--na-lagune); cursor: pointer; white-space: nowrap;
     }
-    nav.tabs button.active { color: var(--text); border-bottom-color: var(--text); }
+    nav.tabs button:hover { background: rgba(227,246,244,.12); }
+    nav.tabs button.active { background: var(--na-lagune); color: #0e4a4c; }
+    nav.tabs .ikona { display: none; }
+    .odznak { display: inline-block; min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--slunce); color: var(--na-slunci); font-size: .82rem; font-weight: 700; line-height: 20px; text-align: center; }
+    #vice-menu { display: contents; }
 
-    main {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 24px 16px 48px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
+    /* osoba: kolečko se zkratkou */
+    .osoba {
+      width: 36px; height: 36px; border-radius: 50%; flex: none;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: .85rem; font-weight: 700; background: var(--b); color: var(--nb);
     }
-    .view[hidden] { display: none; }
+    .o-jana  { --b: var(--jana);  --nb: var(--na-jana); }
+    .o-jakub { --b: var(--jakub); --nb: var(--na-jakub); }
+    .o-lukas { --b: var(--lukas); --nb: var(--na-lukas); }
+    .o-matej { --b: var(--matej); --nb: var(--na-matej); }
+    .o-vsichni { --b: var(--cesta); --nb: var(--na-ceste); }
+
+    /* ── Obecné prvky ── */
     .view { display: flex; flex-direction: column; gap: 16px; }
-
+    .obal.view { max-width: 1164px; padding-top: 28px; padding-bottom: 56px; }
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
+      padding: 20px;
     }
-    .panel h2 { font-size: .95rem; font-weight: 700; margin-bottom: 4px; }
-    .panel .sub { font-size: .8rem; color: var(--muted); margin-bottom: 14px; }
+    .panel h2 { font-size: 1.3rem; line-height: 1.25; margin-bottom: 4px; }
+    .panel .sub { font-size: .85rem; color: var(--muted); margin-bottom: 14px; }
     .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .spacer { flex: 1; }
 
     button.btn, .btn {
-      font: inherit; font-size: .8rem; font-weight: 600;
-      border: 1px solid var(--border); background: var(--card); color: var(--text);
-      border-radius: 8px; padding: 6px 12px; cursor: pointer; white-space: nowrap;
+      font: inherit; font-size: .85rem; font-weight: 600;
+      border: 1px solid var(--border-silny); background: var(--card); color: var(--text);
+      border-radius: 999px; padding: 8px 16px; cursor: pointer; white-space: nowrap;
     }
-    .btn:hover { background: var(--bg); }
-    .btn.primary { background: var(--text); color: #fff; border-color: var(--text); }
-    .btn.primary:hover { background: #374151; }
-    .btn.small { padding: 3px 8px; font-size: .75rem; }
+    .btn:hover { border-color: var(--akce); }
+    .btn.primary { background: var(--akce); color: var(--na-akci); border-color: var(--akce); }
+    .btn.primary:hover { filter: brightness(1.12); }
+    .btn.small { padding: 5px 12px; font-size: .8rem; }
     .btn.ghost { border-color: transparent; background: none; color: var(--muted); }
     .btn.ghost:hover { color: var(--text); background: var(--bg); }
+    .btn.velke { min-height: 44px; padding: 0 20px; font-size: .95rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn.slunce { background: var(--slunce); border-color: var(--slunce); color: var(--na-slunci); font-weight: 700; }
+    .btn.jen-ikona { width: 44px; height: 44px; padding: 0; display: inline-flex; align-items: center; justify-content: center; flex: none; }
     select, input, textarea {
-      font: inherit; font-size: .85rem; border: 1px solid var(--border);
-      border-radius: 8px; padding: 6px 8px; background: var(--card); color: var(--text);
+      font: inherit; font-size: .9rem; border: 1px solid var(--border-silny);
+      border-radius: 10px; padding: 8px 10px; background: var(--card); color: var(--text);
     }
 
-    /* ── Legenda ── */
-    .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .75rem; color: var(--muted); }
+    /* ── Legenda (Janina dovolená) ── */
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .8rem; color: var(--muted); }
     .legend span { display: inline-flex; align-items: center; gap: 5px; }
     .legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
 
-    /* ── Roční přehled ── */
-    .months { display: flex; flex-direction: column; gap: 18px; }
-    .month h3 { font-size: .85rem; font-weight: 700; margin-bottom: 0; }
-    .month .scroll { overflow-x: auto; padding: 12px 3px 4px; }
-    .grid {
-      display: grid;
-      grid-template-columns: 64px repeat(var(--dni), minmax(18px, 1fr));
-      gap: 2px;
-      min-width: 640px;
-      font-size: .68rem;
+    /* ── Přehled: úvod s nejbližším společným volnem a rokem na obzoru ── */
+    .uvod { background: var(--laguna); color: var(--na-lagune); overflow: hidden; }
+    .uvod-text { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px; padding-top: 36px; }
+    .uvod-text > div { flex: 1 1 420px; min-width: 0; }
+    .uvod-kdy { color: #ffcf8a; font-size: 1.05rem; }
+    .uvod-termin { font-family: var(--patkove); font-weight: 600; font-size: clamp(2.3rem, 5vw, 3.75rem); line-height: 1.06; letter-spacing: -.02em; color: #fff; margin: 4px 0 10px; text-wrap: balance; }
+    .uvod-popis { font-size: 1.05rem; line-height: 1.5; max-width: 56ch; }
+    .obzor { position: relative; height: 160px; margin-top: 30px; }
+    .obzor .slunce { position: absolute; bottom: 0; transform: translateX(-50%); border-radius: 999px 999px 0 0; background: var(--slunce); }
+    .obzor .slunce.druhe { background: var(--slunce-tmave); }
+    .obzor .kopec { position: absolute; bottom: 0; height: 26px; border-radius: 50% 50% 0 0 / 100% 100% 0 0; background: rgba(255,179,71,.32); }
+    .obzor .palma { position: absolute; bottom: 0; transform: translateX(-50%); z-index: 3; color: #0a2c2e; }
+    .obzor .palma svg { display: block; width: 84px; height: 80px; }
+    .obzor .dnes { position: absolute; bottom: 0; width: 2px; height: 26px; margin-left: -1px; background: var(--na-lagune); }
+    .obzor .popisek { position: absolute; z-index: 4; visibility: hidden; text-align: center; white-space: nowrap; font-size: .875rem; line-height: 1.3; pointer-events: none; }
+    .obzor .popisek b { font-weight: 600; color: #fff; }
+    /* nit od slunce k popisku, který se musel posunout výš */
+    .obzor .popisek::after { content: ''; position: absolute; top: 100%; left: var(--nit-x, 50%); width: 1px; height: var(--nit, 0); background: var(--na-lagune-tlum); }
+    .more { background: var(--more); border-top: 2px solid #ffcf8a; }
+    .more .obal > div { display: flex; }
+    .more .obal > div > span { border-left: 1px solid rgba(169,207,203,.28); padding: 11px 0 15px 8px; font-size: .875rem; color: var(--na-lagune-tlum); white-space: nowrap; min-width: 0; }
+
+    /* ── Přehled: hlasování a Kdo je kde ── */
+    .prehled-dva { background: var(--card); }
+    .prehled-dva > .obal { display: flex; flex-wrap: wrap; gap: 40px 64px; padding-top: 44px; padding-bottom: 52px; }
+    .prehled-dva section { min-width: 0; }
+    .prehled-dva .cekaji { flex: 1.7 1 560px; }
+    .prehled-dva .kde { flex: 1 1 320px; }
+    .nadpis { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+    .nadpis h2 { font-size: 1.8rem; line-height: 1.2; }
+    .d-nadpis { font-size: .92rem; color: var(--muted); }
+    .navrh-radek { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding: 22px 0; }
+    .navrh-radek + .navrh-radek { border-top: 1px solid var(--border); }
+    .navrh-radek .co { flex: 1 1 240px; min-width: 0; }
+    .navrh-radek .t { font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
+    .navrh-radek .d { font-size: .95rem; color: var(--muted); }
+    .navrh-radek .na-me { color: var(--text); font-weight: 600; font-size: .95rem; margin-top: 4px; }
+    .navrh-radek .hotovo { color: var(--green); font-weight: 600; font-size: .95rem; margin-top: 4px; }
+    .kruhy { display: flex; gap: 4px; }
+    .kruh { width: 58px; text-align: center; font-size: .82rem; line-height: 1.25; font-weight: 600; }
+    .kruh small { display: block; font-size: .82rem; font-weight: 500; color: var(--muted); }
+    .kruh > div { position: relative; width: 46px; height: 46px; margin: 0 auto 4px; }
+    .kruh > div svg { position: absolute; inset: 0; transform: rotate(-90deg); fill: none; stroke-width: 4; }
+    .kruh .osoba { position: absolute; inset: 7px; width: auto; height: auto; font-size: .82rem; }
+    .kde-seznam { list-style: none; margin-top: 6px; }
+    .kde-seznam li { display: flex; align-items: center; gap: 14px; padding: 12px 0; }
+    .kde-seznam li + li { border-top: 1px solid var(--border); }
+    .kde-seznam .main { flex: 1; min-width: 0; }
+    .kde-seznam .t { font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+    .kde-seznam .d { font-size: .9rem; color: var(--muted); }
+
+    /* ── Přehled: kalendář, měsíc = karta, osoba = řádek, volno = souvislý pruh ── */
+    .kalendar { padding: 40px 0 56px; }
+    .kalendar .nadpis { flex-wrap: wrap; }
+    .kalendar .ovladani { display: flex; flex-wrap: wrap; gap: 8px; }
+    .kalendar .sub { font-size: .95rem; color: var(--muted); max-width: 86ch; margin: 8px 0 20px; }
+    .kalendar .scroll { overflow-x: auto; }
+    .mesice { display: flex; flex-direction: column; gap: 14px; min-width: 900px; }
+    .mesic { display: grid; grid-template-columns: 158px 54px minmax(0, 1fr); background: var(--card); border-radius: var(--radius); padding: 14px 18px 14px 20px; }
+    .mesic h3 { font: 600 1.6rem/1.2 var(--patkove); }
+    .mesic .rok { font-size: .9rem; color: var(--muted); }
+    .mesic .svatky { list-style: none; margin-top: 8px; padding-right: 14px; font-size: .82rem; line-height: 1.35; color: var(--red); }
+    .mesic .svatky li + li { margin-top: 2px; }
+    .mesic .jmena, .mesic .dny { display: grid; grid-template-rows: 20px 38px 26px 26px 26px 34px; align-content: start; }
+    .mesic.s-cestou .jmena, .mesic.s-cestou .dny { grid-template-rows: 20px 38px 26px 26px 26px 34px 26px; }
+    .mesic .jmena span { align-self: center; font-size: .88rem; font-weight: 600; }
+    .mesic .dny { grid-template-columns: repeat(31, minmax(0, 1fr)); }
+    .mesic .pas { grid-row: 2 / 6; background: var(--vikend); }
+    .mesic .spolu { background: var(--svitani); border-radius: 10px; overflow: hidden; z-index: 1; }
+    .mesic .spolu.zl { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+    .mesic .spolu.zp { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+    .mesic .spolu b { display: block; height: 20px; background: var(--slunce); color: var(--na-slunci); font-size: .82rem; font-weight: 700; line-height: 20px; text-align: center; white-space: nowrap; }
+    .mesic .hd { grid-row: 2; z-index: 2; align-self: center; text-align: center; font-size: .82rem; line-height: 1.15; color: var(--muted); }
+    .mesic .hd b { display: block; width: 26px; margin: 1px auto 0; border-radius: 10px; font-size: .9rem; line-height: 19px; font-weight: 500; color: var(--text); }
+    .mesic .hd.svatek b { color: var(--red); font-weight: 700; }
+    .mesic .hd.dnes b { background: var(--akce); color: var(--na-akci); font-weight: 700; }
+    .mesic .cara { grid-row: 6; grid-column: 1 / -1; align-self: start; height: 1px; margin-top: 4px; background: var(--border); z-index: 2; }
+    .pruh { border: 2px solid var(--b); background: var(--b); color: var(--nb); border-radius: 11px; }
+    .pruh.zl { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+    .pruh.zp { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+    .pruh.jinde { background: var(--card); color: var(--text); }
+    .pruh.vyuka { background: var(--card); color: var(--text); border-color: var(--muted); }
+    .pruh.trvale { background: var(--jakub-svetla); border-color: var(--jakub-svetla); color: var(--text); }
+    .mesic .pruh { z-index: 3; height: 22px; align-self: center; margin-inline: 1px; padding-inline: 8px; font-size: .82rem; font-weight: 600; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mesic .matej-r { margin-top: 5px; }
+    .mesic .zona { z-index: 4; display: flex; align-items: center; justify-content: center; border-radius: 6px; }
+    .mesic .zona:hover { box-shadow: inset 0 0 0 2px var(--text); }
+    .letadlo { width: 18px; height: 18px; padding: 3px; border-radius: 50%; background: var(--more); fill: #fff; flex: none; }
+
+    /* ── Kalendář na telefonu: měsíc po týdnech a detail vybraného dne ── */
+    .kal { background: var(--card); padding-bottom: 14px; }
+    .kal-hlava { display: flex; align-items: center; gap: 8px; padding: 14px 16px 8px; }
+    .kal-hlava h2 { flex: 1; font-size: 1.6rem; line-height: 1.2; white-space: nowrap; }
+    .kal-hlava h2 small { font-size: .65em; color: var(--muted); }
+    .kal-hlava .btn.velke { padding: 0 14px; }
+    .kal-klic { display: flex; justify-content: space-between; padding: 0 16px 8px; font-size: .88rem; font-weight: 600; }
+    .kal-klic span { display: flex; align-items: center; gap: 6px; }
+    .kal-klic i { width: 18px; height: 9px; border-radius: 5px; background: var(--b); }
+    .kal-dny, .tyden { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding: 0 8px; }
+    .kal-dny { font-size: .82rem; color: var(--muted); text-align: center; padding-bottom: 4px; }
+    .tyden { grid-template-rows: 28px repeat(5, 11px) 5px; border-top: 1px solid var(--border); }
+    .kden {
+      grid-row: 1 / -1; font: inherit; font-size: 1rem; line-height: 1.2; font-weight: 500; color: var(--text);
+      background: none; border: 2px solid transparent; padding: 3px 0 0; cursor: pointer;
+      display: flex; justify-content: center; align-items: flex-start; gap: 2px;
     }
-    .grid .lbl { color: var(--muted); font-weight: 600; display: flex; align-items: center; white-space: nowrap; overflow: hidden; }
-    .grid .hd { text-align: center; color: var(--muted); line-height: 1.1; padding-bottom: 2px; }
-    .grid .hd.we { color: #9ca3af; }
-    .grid .hd.svatek { color: var(--red); font-weight: 700; }
-    .grid .hd.dnes { background: var(--text); color: #fff; border-radius: 4px; }
-    .cell { height: 18px; border-radius: 3px; background: #f3f4f6; }
-    .cell.slabe { opacity: .28; }
-    .cell.lukas { background: var(--lukas); }
-    .cell.matej { background: var(--matej); }
-    .cell.jana  { background: var(--jana); }
-    .cell.jakub { background: var(--jakub); }
-    .cell.spolecne { background: var(--spolecne); }
-    .cell.rodcesta { background: var(--cesta); }
-    .cell.dovolena { background: repeating-linear-gradient(45deg, var(--jana), var(--jana) 3px, #f9a8d4 3px, #f9a8d4 6px); }
-    .cell.prazdna { background: transparent; }
-    .cell.sluzebni { background: repeating-linear-gradient(-45deg, #374151 0 3px, #d1d5db 3px 6px); }
-    .cell.vyuka { box-shadow: inset 0 0 0 2px var(--b); }
-    .cell.pryc { background-color: var(--b); background-image: radial-gradient(#fff 1.2px, transparent 1.6px); background-size: 6px 6px; }
-    .grid { position: relative; }
-    .ramecek {
-      position: absolute; inset: -3px -2px; pointer-events: none;
-      border: 2px solid var(--spolecne); border-radius: 6px;
-    }
-    .ramecek.l { border-left-style: dashed; border-top-left-radius: 0; border-bottom-left-radius: 0; }
-    .ramecek.r { border-right-style: dashed; border-top-right-radius: 0; border-bottom-right-radius: 0; }
-    .ramecek::after {
-      content: attr(data-n); position: absolute; top: -10px; right: 2px;
-      background: var(--spolecne); color: #fff; font-size: .6rem; font-weight: 700;
-      padding: 0 5px; border-radius: 999px; line-height: 14px; white-space: nowrap;
-    }
+    .kden.we { background: var(--bg); }
+    .kden.spolu { background: var(--svitani); }
+    .kden.jiny { color: var(--muted); }
+    .kden.svatek { color: var(--red); font-weight: 700; }
+    .kden.dnes b { background: var(--akce); color: var(--na-akci); border-radius: 10px; padding: 0 6px; }
+    .kden b { font-weight: inherit; }
+    .kden.vybrany { border-color: var(--akce); border-radius: 10px; }
+    .kden .letadlo { width: 15px; height: 15px; margin-top: 2px; }
+    .tyden .pruh { height: 9px; margin-inline: 3px; border-radius: 5px; pointer-events: none; z-index: 1; }
+    .tyden .pruh.zl { margin-left: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+    .tyden .pruh.zp { margin-right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+    .den-detail { padding: 16px 16px 24px; }
+    .den-detail.spolu { background: var(--svitani); }
+    .den-detail h3 { font-size: 1.1rem; line-height: 1.35; }
+    .den-detail .sub { font-size: .92rem; margin-top: 2px; }
+    .den-detail dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; margin: 12px 0 0; }
+    .den-detail dt { font-weight: 600; font-size: .95rem; }
+    .den-detail dd { font-size: .9rem; overflow-wrap: anywhere; }
+    .den-detail .btn { margin-top: 14px; }
 
     /* ── Karty / KPI ── */
     .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
     @media (max-width: 700px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-    .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
-    .kpi-label { font-size: .75rem; color: var(--muted); margin-bottom: 6px; }
-    .kpi-value { font-size: 1.5rem; font-weight: 800; line-height: 1; margin-bottom: 4px; }
-    .kpi-sub { font-size: .72rem; color: var(--muted); }
+    .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+    .kpi-label { font-size: .82rem; color: var(--muted); margin-bottom: 6px; }
+    .kpi-value { font-family: var(--patkove); font-size: 2.2rem; font-weight: 600; line-height: 1; margin-bottom: 6px; }
+    .kpi-sub { font-size: .8rem; color: var(--muted); }
     .kpi-value.green { color: var(--green); } .kpi-value.orange { color: var(--orange); }
     .kpi-value.red { color: var(--red); } .kpi-value.blue { color: var(--blue); }
-    .progress-track { background: #e5e7eb; border-radius: 999px; height: 12px; overflow: hidden; display: flex; }
+    .progress-track { background: var(--border); border-radius: 999px; height: 12px; overflow: hidden; display: flex; }
     .progress-track > div { height: 100%; }
 
     /* ── Seznamy ── */
@@ -185,150 +313,195 @@
     .item { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--border); }
     .item:first-child { border-top: none; }
     .item .main { flex: 1; min-width: 0; }
-    .item .t { font-weight: 600; font-size: .9rem; }
-    .item .d { font-size: .78rem; color: var(--muted); margin-top: 2px; }
+    .item .t { font-weight: 600; font-size: .95rem; }
+    .item .d { font-size: .85rem; color: var(--muted); margin-top: 2px; }
     .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-    .pill { font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+    .pill { font-size: .78rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
     .pill.green { background: var(--green-bg); color: var(--green); }
     .pill.orange { background: var(--orange-bg); color: var(--orange); }
     .pill.blue { background: var(--blue-bg); color: var(--blue); }
     .pill.red { background: var(--red-bg); color: var(--red); }
-    .pill.grey { background: #f3f4f6; color: var(--muted); }
-    .empty { font-size: .85rem; color: var(--muted); padding: 12px 0; }
+    .pill.grey { background: var(--bg); color: var(--muted); }
+    .empty { font-size: .9rem; color: var(--muted); padding: 12px 0; }
 
     /* ── Okna ── */
     .okno { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
     .okno + .okno { margin-top: 8px; }
-    .okno .delka { font-size: 1.4rem; font-weight: 800; min-width: 54px; text-align: center; line-height: 1; }
-    .okno .delka small { display: block; font-size: .65rem; font-weight: 600; color: var(--muted); }
+    .okno .delka { font-family: var(--patkove); font-size: 1.6rem; font-weight: 600; min-width: 54px; text-align: center; line-height: 1; }
+    .okno .delka small { display: block; font-family: var(--bezpatkove); font-size: .78rem; font-weight: 500; color: var(--muted); margin-top: 2px; }
     .okno .main { flex: 1; min-width: 180px; }
 
     /* ── Nabídka termínů ── */
-    .terminy { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
-    .termin { border: 1px solid var(--border); border-left: 3px solid var(--spolecne); border-radius: 10px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; }
-    .termin .delka { font-size: 1.2rem; font-weight: 800; min-width: 36px; text-align: center; line-height: 1; }
-    .termin .delka small { display: block; font-size: .62rem; font-weight: 600; color: var(--muted); }
+    .terminy { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 8px; }
+    .termin { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: flex; gap: 12px; align-items: center; }
+    .termin .delka { font-family: var(--patkove); font-size: 1.3rem; font-weight: 600; min-width: 48px; padding: 7px 0 6px; border-radius: 10px; background: var(--slunce); color: var(--na-slunci); text-align: center; line-height: 1; }
+    .termin .delka small { display: block; font-family: var(--bezpatkove); font-size: .78rem; font-weight: 500; }
     .termin .main { flex: 1; min-width: 0; }
-    .termin .t { font-weight: 700; font-size: .85rem; }
-    .termin .d { font-size: .72rem; color: var(--muted); margin-top: 2px; }
+    .termin .t { font-weight: 700; font-size: .92rem; }
+    .termin .d { font-size: .82rem; color: var(--muted); margin-top: 2px; }
 
-    /* ── Rozpracované návrhy (Přehled) ── */
-    .panel-navrhy { border-color: #fcd34d; background: #fffbeb; }
-    .navrh-stav { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--border); }
-    .navrh-stav + .navrh-stav { margin-top: 8px; }
-    .navrh-stav.ceka { border: 2px solid var(--orange); }
-    .navrh-stav.hotovy { border-color: var(--green); }
-    .navrh-stav .main { flex: 1; min-width: 0; }
-    .navrh-stav .t { font-weight: 700; font-size: .9rem; }
-    .navrh-stav .d { font-weight: 400; color: var(--muted); font-size: .8rem; }
-    .navrh-stav .radky { font-size: .8rem; margin-top: 4px; display: flex; flex-direction: column; gap: 2px; }
-    .navrh-stav .na-me { color: var(--orange); font-weight: 700; }
-    .navrh-stav .hotovo { color: var(--green); font-weight: 600; }
-    .navrh-stav .nepovinne { color: var(--muted); }
-    .odznak { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 4px; border-radius: 999px; background: var(--orange); color: #fff; font-size: .7rem; line-height: 18px; text-align: center; }
     .cesta.blik { animation: blik 1.6s ease; }
-    @keyframes blik { 0%, 60% { box-shadow: 0 0 0 3px var(--orange); } 100% { box-shadow: none; } }
+    @keyframes blik { 0%, 60% { box-shadow: 0 0 0 3px var(--slunce); } 100% { box-shadow: none; } }
 
     /* ── Varianty destinací ── */
     .varianty { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
     .varianta { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; background: var(--bg); flex-wrap: wrap; }
     .varianta + .varianta { margin-top: 6px; }
-    .varianta.vede { background: #ecfdf5; box-shadow: inset 0 0 0 1px #a7f3d0; }
-    .varianta.vybrana { background: #dcfce7; }
-    .varianta .poradi { width: 18px; text-align: center; font-weight: 800; color: var(--muted); }
+    .varianta.vede { background: var(--orange-bg); }
+    .varianta.vybrana { background: var(--green-bg); }
+    .varianta .poradi { width: 18px; text-align: center; font-weight: 700; color: var(--muted); }
     .varianta .main { flex: 1; min-width: 160px; }
-    .varianta .zeme { font-weight: 700; font-size: .92rem; }
-    .varianta .detail { font-weight: 400; color: var(--muted); font-size: .8rem; }
-    .varianta .kdo { font-size: .72rem; color: var(--muted); margin-top: 2px; }
-    .varianta .ostatni span { margin-right: 8px; white-space: nowrap; color: #b45309; }
-    .skore-d { text-align: right; min-width: 40px; }
-    .skore-d b { font-size: 1.05rem; }
-    .skore-d small { display: block; font-size: .65rem; color: var(--muted); }
+    .varianta .zeme { font-weight: 700; font-size: .98rem; }
+    .varianta .detail { font-weight: 400; color: var(--muted); font-size: .88rem; }
+    .varianta .kdo { font-size: .82rem; color: var(--muted); margin-top: 2px; }
+    .varianta .ostatni span { margin-right: 8px; white-space: nowrap; color: var(--hvezda); }
+    .skore-d { text-align: right; min-width: 44px; }
+    .skore-d b { font-family: var(--patkove); font-size: 1.25rem; font-weight: 600; }
+    .skore-d small { display: block; font-size: .78rem; color: var(--muted); }
     .akce-d { display: flex; gap: 2px; }
 
     /* ── Cesty ── */
-    .cesta { border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .cesta { border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
     .cesta + .cesta { margin-top: 10px; }
-    .cesta.potvrzena { border-color: var(--green); background: #f0fdf4; }
+    .cesta.potvrzena { border-color: var(--akce); }
     .cesta.zamitnuta { opacity: .6; }
     .cesta .hlava { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
-    .cesta .nazev { font-weight: 700; font-size: 1rem; }
-    .cesta .info { font-size: .8rem; color: var(--muted); margin-top: 3px; }
-    .skore { margin-left: auto; text-align: right; }
-    .skore b { font-size: 1.4rem; }
-    .skore small { display: block; font-size: .7rem; color: var(--muted); }
-    .hlasy { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
-    @media (max-width: 600px) { .hlasy { grid-template-columns: repeat(2, 1fr); } }
-    .hlas { background: var(--bg); border-radius: 8px; padding: 8px; font-size: .78rem; }
-    .hlas .kdo { font-weight: 700; display: flex; align-items: center; gap: 5px; }
-    .hlas .koment { color: var(--muted); margin-top: 3px; }
-    .hvezdy { color: #f59e0b; letter-spacing: 1px; }
-    .hvezdy .off { color: #d1d5db; }
-    .hvezdy button { background: none; border: none; font-size: 1.15rem; cursor: pointer; color: #d1d5db; padding: 0 1px; line-height: 1; }
-    .hvezdy button.on { color: #f59e0b; }
-    .moje { border: 1px dashed #d1d5db; background: var(--card); }
+    .cesta .nazev { font-weight: 700; font-size: 1.1rem; }
+    .cesta .info { font-size: .85rem; color: var(--muted); margin-top: 3px; }
+    .hvezdy { letter-spacing: 1px; }
+    .hvezdy button { background: none; border: none; font-size: 1.35rem; cursor: pointer; color: var(--border-silny); padding: 4px 2px; line-height: 1; }
+    .hvezdy button.on { color: #f5a02c; }
 
     /* ── Dialog ── */
-    dialog { margin: auto; border: none; border-radius: 14px; padding: 0; width: min(440px, calc(100vw - 32px)); box-shadow: 0 20px 50px rgba(0,0,0,.25); }
-    dialog::backdrop { background: rgba(17,24,39,.4); }
-    dialog form { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
-    dialog h3 { font-size: 1rem; }
-    dialog label { font-size: .78rem; color: var(--muted); font-weight: 600; display: flex; flex-direction: column; gap: 4px; }
+    dialog { margin: auto; border: none; border-radius: 18px; padding: 0; background: var(--card); color: var(--text); width: min(460px, calc(100vw - 32px)); box-shadow: 0 20px 50px rgba(0,0,0,.3); }
+    dialog::backdrop { background: rgba(6,35,36,.55); }
+    dialog form { padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+    dialog h3 { font: 600 1.35rem/1.25 var(--patkove); }
+    dialog label { font-size: .85rem; color: var(--muted); font-weight: 600; display: flex; flex-direction: column; gap: 4px; }
     dialog label input, dialog label select, dialog label textarea { color: var(--text); font-weight: 400; }
-    dialog .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    dialog .hint { font-size: .78rem; color: var(--muted); }
+    dialog .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    dialog .two input { min-width: 0; width: 100%; }
+    dialog fieldset { min-width: 0; }
+    dialog .hint { font-size: .85rem; color: var(--muted); }
     dialog .actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 4px; }
 
     .toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      background: var(--text); color: #fff; padding: 10px 16px; border-radius: 10px;
-      font-size: .85rem; box-shadow: var(--shadow); z-index: 50; max-width: calc(100vw - 32px);
+      background: var(--more); color: #fff; padding: 12px 18px; border-radius: 12px;
+      font-size: .92rem; box-shadow: 0 8px 24px rgba(0,0,0,.25); z-index: 50; max-width: calc(100vw - 32px);
     }
-    .toast.err { background: var(--red); }
+    .toast.err { background: #b3341a; }
     /* bublina s detailem dne v kalendáři (najetí myší, na mobilu klepnutí) */
     .bublina {
       position: fixed; z-index: 60; pointer-events: none; display: none;
-      background: var(--text); color: #fff; padding: 7px 10px; border-radius: 8px;
-      font-size: .78rem; line-height: 1.35; white-space: pre-line; max-width: min(320px, calc(100vw - 24px));
-      box-shadow: var(--shadow);
+      background: var(--more); color: #fff; padding: 9px 13px; border-radius: 10px;
+      font-size: .88rem; line-height: 1.45; white-space: pre-line; max-width: min(340px, calc(100vw - 24px));
+      box-shadow: 0 8px 24px rgba(0,0,0,.25);
     }
     .bublina.vidi { display: block; }
     /* připnutá bublina (po kliknutí) jde ovládat – odkazy na Flightradar24 */
     .bublina.pripnuta { pointer-events: auto; }
-    .bublina a { color: #fcd34d; font-weight: 700; }
-    .bublina .napoveda { color: #9ca3af; font-size: .7rem; }
-    .cell.let { position: relative; }
-    .cell.let::after {
-      content: '✈'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-      font-size: 11px; color: #fff; text-shadow: 0 0 2px #000;
-    }
+    .bublina a { color: #ffcf8a; font-weight: 700; }
+    .bublina .napoveda { color: var(--na-lagune-tlum); font-size: .82rem; }
     .lety-radek { display: grid; grid-template-columns: 140px 1fr auto; gap: 6px; margin-bottom: 6px; }
-    .lety-radek input { min-width: 0; }
-    .demo-banner { background: #fde68a; color: #1c1c1e; text-align: center; font-size: .85rem; font-weight: 600; padding: 6px 16px; }
-    .loading { text-align: center; color: var(--muted); padding: 40px; font-size: .9rem; }
+    .lety-radek input { min-width: 0; width: 100%; }
+    .demo-banner { background: #ffcf8a; color: #10302f; text-align: center; font-size: .88rem; font-weight: 600; padding: 6px 16px; }
+    .loading { text-align: center; color: var(--muted); padding: 60px 16px; font-size: .95rem; }
+
+    /* ── Středně široká okna: užší záložky ── */
+    @media (max-width: 1080px) {
+      header.lista .obal { gap: 12px; }
+      nav.tabs button { padding: 0 10px; font-size: .88rem; }
+      .more .rok { display: none; }
+      .mesic .pruh.uzky { font-size: 0; }
+    }
+
+    /* tablet na výšku a telefon: kratší názvy záložek */
+    nav.tabs .kratky { display: none; }
+    @media (max-width: 900px) {
+      nav.tabs .dlouhy { display: none; }
+      nav.tabs .kratky { display: inline; }
+      header.lista .obal { gap: 8px; }
+      nav.tabs button { padding: 0 8px; }
+    }
+    @media (min-width: 760.02px) { .jen-uzka { display: none !important; } }
+
+    /* ── Telefon: záložky dole, kalendář zvlášť ── */
+    @media (max-width: 760px) {
+      .jen-siroka { display: none !important; }
+      body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+      header.lista { position: relative; }
+      header.lista .obal { min-height: 60px; }
+      .znacka { font-size: 1.3rem; }
+      nav.tabs {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; gap: 0;
+        background: var(--card); border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom);
+      }
+      nav.tabs > button {
+        flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; gap: 3px; min-height: 66px; padding: 4px 2px;
+        position: relative; border-radius: 0; font-size: .82rem; color: var(--muted);
+      }
+      nav.tabs > button:hover { background: none; }
+      nav.tabs > button.active { background: none; color: var(--akce); }
+      nav.tabs .ikona { display: block; width: 24px; height: 24px; }
+      nav.tabs .odznak { position: absolute; top: 6px; left: 50%; margin-left: 7px; min-width: 18px; padding: 0 5px; line-height: 18px; }
+      #vice-menu { display: none; }
+      #vice-menu.otevrene {
+        display: block; position: absolute; right: 8px; bottom: calc(100% + 8px); padding: 6px; border-radius: 16px;
+        background: var(--card); border: 1px solid var(--border); box-shadow: 0 12px 32px rgba(0,0,0,.25);
+      }
+      #vice-menu button { width: 100%; min-height: 48px; padding: 0 18px; border-radius: 12px; font-size: 1rem; color: var(--text); }
+      #vice-menu button.active { background: var(--bg); color: var(--akce); }
+
+      .uvod-text { padding-top: 18px; gap: 16px; }
+      .uvod-text > div { flex-basis: 100%; }
+      .uvod-text .btn { width: 100%; }
+      .uvod-popis, .uvod-kdy { font-size: .98rem; }
+      .obzor { margin-top: 24px; }
+      .prehled-dva > .obal { flex-direction: column; flex-wrap: nowrap; gap: 32px; padding-top: 26px; padding-bottom: 32px; }
+      .prehled-dva .cekaji, .prehled-dva .kde { flex: none; }
+      .nadpis h2 { font-size: 1.5rem; }
+      .navrh-radek .co { flex-basis: 100%; }
+      .navrh-radek .kruhy { flex: 1; }
+      .kruh { width: 52px; }
+      .obal.view { padding-top: 18px; padding-bottom: 28px; }
+      .panel { padding: 16px; }
+      .btn, button.btn { min-height: 44px; }
+      .btn.small { min-height: 40px; }
+      input, select, textarea { font-size: 16px; }
+      .lety-radek { grid-template-columns: 1fr auto; }
+      .lety-radek [data-let="text"] { grid-area: 2 / 1 / 3 / -1; }
+      .toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
+    }
+    @media (prefers-reduced-motion: reduce) { .cesta.blik { animation: none; outline: 3px solid var(--slunce); } }
   </style>
 </head>
 <body>
 
 <div class="demo-banner" id="demo-banner" hidden>Ukázkový režim – smyšlená data, změny se neukládají.</div>
 
-<header>
-  <div>
-    <h1>📅 Plánovač — rodinné volno</h1>
-    <div class="header-meta" id="header-meta">Kdo má kdy volno, Janina dovolená a hlasování o cestách</div>
+<header class="lista"><div class="obal">
+  <div class="znacka">
+    <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M6 17a9 9 0 0 1 18 0z" fill="#ffb347"/><path d="M3 20.500h24M7 24.500h16" stroke="#ffb347" stroke-width="2" stroke-linecap="round"/></svg>
+    Plánovač
   </div>
-  <div class="header-right">
-    <a class="btn-back" href="/rozcestnik/">← Rozcestník</a>
+  <!-- na telefonu je lišta záložek dole a poslední dvě se schovají pod Víc -->
+  <nav class="tabs" id="tabs" aria-label="Hlavní">
+    <button data-view="prehled" class="active"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16h18M7 20h10M6 16a6 6 0 0 1 12 0M12 4v3M4.500 8l2 2M19.500 8l-2 2"/></svg>Přehled</button>
+    <button data-view="kalendar" class="jen-uzka"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Kalendář</button>
+    <button data-view="cesty"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.500 2.500 5.200 5.700.8-4.100 4 1 5.700-5.100-2.700-5.100 2.700 1-5.700-4.100-4 5.700-.8z"/></svg><span>Cesty<span class="dlouhy"> a hlasování</span></span><span class="odznak" id="odznak-cesty" hidden></span></button>
+    <button data-view="jana"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M4 13h16"/></svg><span class="dlouhy">Janina dovolená</span><span class="kratky">Dovolená</span></button>
+    <div id="vice-menu">
+      <button data-view="okna">Společná volna</button>
+      <button data-view="upravy">Úpravy</button>
+    </div>
+    <button id="vice" class="jen-uzka" aria-expanded="false" aria-controls="vice-menu"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></svg>Víc</button>
+  </nav>
+  <div class="lista-vpravo">
+    <a class="btn-back" href="/rozcestnik/">Rozcestník</a>
+    <span class="osoba" id="header-ja" role="img" hidden></span>
   </div>
-</header>
-
-<nav class="tabs" id="tabs">
-  <button data-view="prehled" class="active">Přehled</button>
-  <button data-view="cesty">Cesty a hlasování</button>
-  <button data-view="jana">Janina dovolená</button>
-  <button data-view="okna">Společná volna</button>
-  <button data-view="upravy">Úpravy</button>
-</nav>
+</div></header>
 
 <main id="app">
   <div class="loading">Načítám…</div>
@@ -432,10 +605,10 @@
 // vikendy: víkendy a svátky na Filipínách jsou pro osobu volno
 // (Matěj je v Londýně – počítá se jen to, co je zapsané jako volno)
 const OSOBY = [
-  { key: 'jana',  jmeno: 'Jana',  barva: 'var(--jana)',  vikendy: true },
-  { key: 'jakub', jmeno: 'Jakub', barva: 'var(--jakub)', vikendy: true },
-  { key: 'lukas', jmeno: 'Lukáš', barva: 'var(--lukas)', vikendy: true },
-  { key: 'matej', jmeno: 'Matěj', barva: 'var(--matej)', vikendy: false },
+  { key: 'jana',  jmeno: 'Jana',  zkr: 'Jn', barva: 'var(--jana)',  vikendy: true },
+  { key: 'jakub', jmeno: 'Jakub', zkr: 'Jk', barva: 'var(--jakub)', vikendy: true },
+  { key: 'lukas', jmeno: 'Lukáš', zkr: 'Lu', barva: 'var(--lukas)', vikendy: true, skola: true },
+  { key: 'matej', jmeno: 'Matěj', zkr: 'Ma', barva: 'var(--matej)', vikendy: false, skola: true },
 ];
 const OSOBA = Object.fromEntries(OSOBY.map(o => [o.key, o]));
 // kdo jede na cestu: Jana, Jakub a Lukáš (Matěj se přidá, když má volno)
@@ -454,7 +627,10 @@ const TYPY = { skola: 'Škola', dovolena: 'Dovolená', sluzebni: 'Služební ces
 // sluzebni: pracovně pryč, není volno; cesta: volno, ale pryč (např. Matěj v Čechách)
 const TYPY_PRYC = ['sluzebni', 'cesta'];
 const MESICE = ['leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec'];
+const MESICE_GEN = ['ledna','února','března','dubna','května','června','července','srpna','září','října','listopadu','prosince'];
+const MESICE_KRATCE = ['led','úno','bře','dub','kvě','čvn','čvc','srp','zář','říj','lis','pro'];
 const DNY = ['ne','po','út','st','čt','pá','so'];
+const DNY_CELE = ['neděle','pondělí','úterý','středa','čtvrtek','pátek','sobota'];
 
 // ── Datumy (ISO řetězce, počítané v UTC kvůli časovým pásmům) ──
 const D = (s) => new Date(s + 'T00:00:00Z');
@@ -471,6 +647,19 @@ function fmtRozsah(a, b) {
   if (a === b) return `${DNY[denTydne(a)]} ${fmt(a)}`;
   return D(a).getUTCFullYear() === D(b).getUTCFullYear() ? `${fmtKratce(a)} – ${fmt(b)}` : `${fmt(a)} – ${fmt(b)}`;
 }
+// „28.–30. listopadu“; rok jen když není letošní
+function fmtDlouze(a, b) {
+  const [ra, rb] = [a.slice(0, 4), b.slice(0, 4)], letos = DNES.slice(0, 4);
+  const den = (s) => `${D(s).getUTCDate()}.\u00a0${MESICE_GEN[D(s).getUTCMonth()]}`;
+  const rok = rb !== letos && ra !== letos ? ` ${rb}` : '';
+  if (a === b) return den(a) + rok;
+  if (a.slice(0, 7) === b.slice(0, 7)) return `${D(a).getUTCDate()}.–${den(b)}${rok}`;
+  return `${den(a)}${ra !== rb && ra !== letos ? ` ${ra}` : ''} – ${den(b)}${rok}`;
+}
+// „28.–30. 11.“, „30. 12.–3. 1.“
+const fmtMeziDny = (a, b) => `${a.slice(0, 7) === b.slice(0, 7) ? `${D(a).getUTCDate()}.` : fmtKratce(a)}–${fmtKratce(b)}`.replaceAll(' ', '\u00a0');
+const velke = (t) => t[0].toUpperCase() + t.slice(1);
+const destinaciSlovo = (n) => n === 1 ? 'destinace' : (n >= 2 && n <= 4 ? 'destinace' : 'destinací');
 const dniSlovo = (n) => n === 1 ? 'den' : (n >= 2 && n <= 4 ? 'dny' : 'dní');
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -759,183 +948,434 @@ function spolecneUseky(od, doDne, minDelka) {
 
 // ── Vykreslení ───────────────────────────────────────────
 const app = document.getElementById('app');
+// telefon: záložky dole a kalendář jako vlastní obrazovka (stejná hranice jako v CSS)
+const UZKE = matchMedia('(max-width: 760px)');
 
 function prekresli() {
   prepocti();
-  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.view === stav.view));
-  const n = cekaNaMe(), tab = document.querySelector('#tabs [data-view="cesty"]');
-  tab.innerHTML = 'Cesty a hlasování' + (n ? ` <span class="odznak" title="Čeká na tebe ${n}× – destinace nebo hodnocení">${n}</span>` : '');
-  const v = { prehled: viewPrehled, okna: viewOkna, cesty: viewCesty, jana: viewJana, upravy: viewUpravy }[stav.view];
-  app.innerHTML = `<div class="view">${v()}</div>`;
+  if (stav.view === 'kalendar' && !UZKE.matches) stav.view = 'prehled';
+  document.querySelectorAll('#tabs [data-view]').forEach(b => {
+    const on = b.dataset.view === stav.view;
+    b.classList.toggle('active', on);
+    on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
+  });
+  document.getElementById('vice').classList.toggle('active', !!document.querySelector('#vice-menu .active'));
+  const n = cekaNaMe(), odznak = document.getElementById('odznak-cesty');
+  odznak.hidden = !n;
+  odznak.textContent = n;
+  odznak.title = `Čeká na tebe ${n}× – destinace nebo hodnocení`;
+  const v = { prehled: viewPrehled, kalendar: viewKalendar, okna: viewOkna, cesty: viewCesty, jana: viewJana, upravy: viewUpravy }[stav.view];
+  // překreslení zahodí ovládací prvek s fokusem → vrátit ho na stejné místo (ovládání klávesnicí)
+  const f = app.contains(document.activeElement) ? document.activeElement.dataset : {};
+  const stejny = (d) => ['akce', 'id', 'did', 'n', 'smer'].every(k => d[k] === f[k]);
+  app.innerHTML = ['prehled', 'kalendar'].includes(stav.view) ? v() : `<div class="obal view">${v()}</div>`;
+  if (f.akce) [...app.querySelectorAll('[data-akce]')].find(e => stejny(e.dataset))?.focus({ preventScroll: true });
+  rozmistiObzor();
 }
 
-// ── Přehled: měsíce, řádek pro každou osobu ──
+// ── Kreslené prvky ──
+const PALMA = '<svg viewBox="0 0 96 92" fill="currentColor" aria-hidden="true"><path d="M4 92c8-12 24-17 42-17s36 5 46 17z"/><path d="M44 78c5-16 6-30 2-46l5-1c6 17 5 32 1 47z"/><path d="M48 33C38 20 24 18 12 27c12-3 24-1 36 6zM48 33C42 17 30 9 17 10c13 4 23 11 31 23zM48 33c0-16 9-26 22-27-11 6-17 14-22 27zM48 33c9-13 23-16 36-8-13-1-24 2-36 8zM48 33c11-5 24-2 32 11-10-7-20-10-32-11zM48 33c-11-2-22 4-27 16 7-8 16-13 27-16z"/></svg>';
+const LETADLO = '<svg class="letadlo" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.500V22l3.5-1 3.5 1v-1.500L13 19v-5.500z"/></svg>';
+const SIPKA_ZPET = '<svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>';
+const SIPKA_DAL = '<svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
+const kolecko = (o) => `<span class="osoba o-${o.key}" aria-hidden="true">${o.zkr}</span>`;
+
+const prvniVMesici = (s, posun = 0) => { const d = D(s.slice(0, 7) + '-01'); d.setUTCMonth(d.getUTCMonth() + posun); return iso(d); };
+const poslednivMesici = (s) => plus(prvniVMesici(s, 1), -1);
+
+// Cesta (potvrzená má přednost před návrhem), která se s termínem překrývá
+function cestaVTerminu(a, b) {
+  const c = stav.cesty.filter(x => x.stav !== 'zamitnuta' && x.zacatek <= b && x.konec >= a);
+  return c.find(x => x.stav === 'potvrzena') || c[0];
+}
+// tlačítko k termínu společného volna: otevřít, co už se na něj chystá, nebo navrhnout cestu
+function tlacitkoTerminu(a, b, trida) {
+  const c = cestaVTerminu(a, b);
+  return c
+    ? `<button class="btn velke ${trida}" data-akce="otevrit-navrh" data-id="${c.id}">${c.stav === 'potvrzena' ? 'Otevřít cestu' : 'Otevřít návrh cesty'}</button>`
+    : `<button class="btn velke ${trida}" data-akce="navrhnout" data-od="${a < DNES ? DNES : a}" data-do="${b}">Navrhnout cestu</button>`;
+}
+
+// ── Přehled: úvod s nejbližším společným volnem ──
+function uvodHtml() {
+  // začátek hledáme i v minulosti, aby právě běžící volno mělo správný termín
+  const spolecna = spolecneUseky(plus(DNES, -60), horizont(), OKNA_MIN).filter(([, b]) => b >= DNES);
+  const prvni = spolecna[0];
+  let text;
+  if (prvni) {
+    const [a, b] = prvni, dl = pocetDni(a, b), za = pocetDni(DNES, a) - 1;
+    const kdy = za <= 0 ? 'Právě máte společné volno' : za === 1 ? 'Nejbližší společné volno začíná zítra' : `Nejbližší společné volno je za ${za} ${dniSlovo(za)}`;
+    const vTerminu = [...dny(a, b)];
+    const svatky = [...new Set(vTerminu.map(svatek).filter(Boolean))];
+    const janaMa = vTerminu.some(s => pracovniDen(s) && stavDne('jana', s).typ === 'dovolena');
+    const matej = vTerminu.filter(s => jeDostupny('matej', s)).length;
+    const c = cestaVTerminu(a, b);
+    const vety = [
+      `${velke(DNY_CELE[denTydne(a)])} až ${DNY_CELE[denTydne(b)]}, ${dl} ${dniSlovo(dl)}.`,
+      svatky.length && `${svatky.length > 1 ? 'Svátky' : 'Svátek'}: ${svatky.join(', ')}.`,
+      janaMa ? 'Jana už na to má zapsanou dovolenou.' : 'Jana nepotřebuje dovolenou.',
+      matej && `Matěj má volno ${matej === dl ? 'taky' : `${matej} z ${dl} dní`}.`,
+      c && (c.stav === 'potvrzena' ? `Jedete: ${c.destinace || 'cesta je potvrzená'}.` : 'Na termín už je návrh cesty.'),
+    ].filter(Boolean);
+    text = `<div>
+        <p class="uvod-kdy">${kdy}</p>
+        <h1 class="uvod-termin">${fmtDlouze(a, b)}</h1>
+        <p class="uvod-popis">${esc(vety.join(' '))}</p>
+      </div>${tlacitkoTerminu(a, b, 'slunce')}`;
+  } else {
+    text = `<div>
+        <p class="uvod-kdy">Nejbližší společné volno</p>
+        <h1 class="uvod-termin">Zatím žádné</h1>
+        <p class="uvod-popis">V zapsaném období nemají Jana, Jakub a Lukáš společně volno aspoň ${OKNA_MIN} dny.</p>
+      </div><button class="btn velke slunce" data-akce="navrhnout">Navrhnout termín</button>`;
+  }
+  return `<section class="uvod">
+    <div class="obal uvod-text">${text}</div>
+    ${obzorHtml(13, 'jen-siroka', spolecna)}${obzorHtml(5, 'jen-uzka', spolecna)}
+  </section>`;
+}
+
+// Rok na obzoru: společné volno = slunce (plocha podle počtu dní), potvrzená cesta = palma,
+// dlouhé volno Lukáše i Jakuba, na které by Jana potřebovala dovolenou = kopec
+const KOPEC_MIN = 14;
+function obzorHtml(mesicu, trida, spolecna) {
+  const od = prvniVMesici(DNES), konec = plus(prvniVMesici(DNES, mesicu), -1), N = pocetDni(od, konec);
+  const vRozsahu = (a, b) => b >= DNES && a <= konec;
+  const x = (a, b = a) => {
+    const i = pocetDni(od, a < od ? od : a) - 1, j = pocetDni(od, b > konec ? konec : b);
+    return ((i + j) / 2 / N * 100).toFixed(2);
+  };
+  const slunce = (a, b, i) => {
+    const dl = pocetDni(a, b), r = Math.round(18 * Math.sqrt(dl));
+    return `<div class="slunce${i % 2 ? ' druhe' : ''}" style="left:${x(a, b)}%;width:${2 * r}px;height:${r}px" data-tip="Společné volno ${fmtRozsah(a, b)} (${dl} ${dniSlovo(dl)})"></div>`;
+  };
+  const popisek = (kde, prednost, t, d = '') => `<div class="popisek" data-x="${kde}" data-prednost="${prednost}"><b>${t}</b>${d ? `<br>${d}` : ''}</div>`;
+  const cesty = stav.cesty.filter(c => c.stav === 'potvrzena' && vRozsahu(c.zacatek, c.konec));
+  const naCeste = (a, b) => cesty.some(c => c.zacatek <= b && c.konec >= a);
+  const volna = spolecna.filter(([a, b]) => vRozsahu(a, b));
+  // hledá se i za koncem obzoru, aby popisek měl celý termín
+  const kopce = spolecnaOkna(DNES, plus(konec, 90), KOPEC_MIN).filter(w => w.janaDov > 0 && w.zacatek <= konec);
+
+  const h = kopce.map(w => {
+    const w0 = (pocetDni(od, w.zacatek) - 1) / N * 100, w1 = Math.min(100, pocetDni(od, w.konec) / N * 100);
+    return `<div class="kopec" style="left:${w0.toFixed(2)}%;width:${(w1 - w0).toFixed(2)}%" data-tip="Lukáš i Jakub mají volno ${fmtRozsah(w.zacatek, w.konec)}, Jana by potřebovala ${w.janaDov} ${dniSlovo(w.janaDov)} dovolené"></div>`
+      + popisek(x(w.zacatek, w.konec), 500, fmtMeziDny(w.zacatek, w.konec), 's Janinou dovolenou');
+  });
+  volna.forEach(([a, b], i) => {
+    const dl = pocetDni(a, b);
+    h.push(slunce(a, b, i));
+    if (!naCeste(a, b)) h.push(popisek(x(a, b), i === 0 ? 1 : 1000 - dl, fmtMeziDny(a, b), `${dl} ${dniSlovo(dl)}`));
+  });
+  cesty.forEach((c, i) => {
+    if (!volna.some(([a, b]) => c.zacatek <= b && c.konec >= a)) h.push(slunce(c.zacatek, c.konec, i));
+    h.push(`<div class="palma" style="left:${x(c.zacatek, c.konec)}%" data-tip="${esc(nazevCesty(c))}\n${fmtRozsah(c.zacatek, c.konec)}">${PALMA}</div>`,
+      popisek(x(c.zacatek, c.konec), 2, `${fmtMeziDny(c.zacatek, c.konec)} ${esc(c.destinace || '')}`, 'cesta potvrzená'));
+  });
+  h.push(`<div class="dnes" style="left:${x(DNES)}%"></div>`, popisek(x(DNES), 3, 'dnes'));
+
+  const slovy = [
+    ...volna.map(([a, b]) => `společné volno ${fmtRozsah(a, b)}`),
+    ...cesty.map(c => `potvrzená cesta ${esc(nazevCesty(c))} ${fmtRozsah(c.zacatek, c.konec)}`),
+    ...kopce.map(w => `s Janinou dovolenou ${fmtRozsah(w.zacatek, w.konec)}`),
+  ].join('; ');
+  const mesice = Array.from({ length: mesicu }, (_, i) => {
+    const m = prvniVMesici(DNES, i);
+    return `<span style="flex:${pocetDni(m, poslednivMesici(m))} 1 0">${MESICE_KRATCE[D(m).getUTCMonth()]}${m.slice(5, 7) === '01' ? `<span class="rok"> ${m.slice(0, 4)}</span>` : ''}</span>`;
+  }).join('');
+  return `<div class="${trida}">
+    <div class="obal"><div class="obzor" role="img" aria-label="Rok na obzoru: ${slovy || 'zatím žádné společné volno'}">${h.join('')}</div></div>
+    <div class="more" aria-hidden="true"><div class="obal"><div>${mesice}</div></div></div>
+  </div>`;
+}
+
+// Popisky obzoru: co nejníž nad svým sluncem, bez překrytí s jinými popisky. Když se některý
+// nevejde, zůstane skrytý a termín je v bublině slunce. Přednost: nejbližší volno, cesty, dnes, delší volno.
+const OBZOR_VYSKA = 160;
+function rozmistiObzor() {
+  for (const ob of app.querySelectorAll('.obzor')) {
+    const W = ob.clientWidth, H = OBZOR_VYSKA;
+    if (!W) continue;
+    const zaklad = ob.getBoundingClientRect();
+    const tvary = [...ob.querySelectorAll('.slunce, .kopec, .palma, .dnes')].map(e => {
+      const r = e.getBoundingClientRect();
+      return { l: r.left - zaklad.left, w: r.width, h: r.height, oblouk: e.classList.contains('slunce') };
+    });
+    // výška nejvyššího tvaru pod úsekem l–p (u slunce podle oblouku)
+    const podlaha = (l, p) => Math.max(0, ...tvary.map(t => {
+      if (p <= t.l || l >= t.l + t.w) return 0;
+      if (!t.oblouk) return t.h;
+      const s = t.l + t.w / 2, dx = Math.max(l - s, s - p, 0);
+      return Math.sqrt(Math.max(0, t.h * t.h - dx * dx));
+    }));
+    const hotove = [];
+    const popisky = [...ob.querySelectorAll('.popisek')].sort((a, b) => a.dataset.prednost - b.dataset.prednost);
+    for (const el of popisky) {
+      el.style.visibility = 'visible';
+      const w = el.offsetWidth, h = el.offsetHeight, cx = el.dataset.x / 100 * W;
+      const mista = [];
+      for (const posun of [w / 2, 8, w - 8]) {
+        const l = Math.max(-10, Math.min(cx - posun, W - w + 10)), b0 = podlaha(l, l + w) + 4;
+        // uhnout stranou, když by popisek zakryl místo nad sousedním sluncem
+        const kryje = popisky.filter(o => o !== el && o.dataset.x / 100 * W > l - 3 && o.dataset.x / 100 * W < l + w + 3).length;
+        for (let b = b0; b + h <= H; b += 6) {
+          mista.push({ l, p: l + w, b, t: b + h, cx, dno: podlaha(cx, cx + .1), cena: b - b0 + Math.abs(l + w / 2 - cx) * .25 + kryje * 40 });
+        }
+      }
+      const mimo = (m) => hotove.every(o =>
+        (m.p + 10 <= o.l || m.l >= o.p + 10 || m.b >= o.t + 2 || m.t + 2 <= o.b)      // texty se nepřekrývají
+        && !(o.b > m.b && o.cx > m.l - 3 && o.cx < m.p + 3 && o.dno < m.t)            // nit vyššího popisku nejde přes tenhle
+        && !(m.b > o.b && m.cx > o.l - 3 && m.cx < o.p + 3));                          // ani naopak
+      const m = mista.sort((a, b) => a.cena - b.cena).find(mimo);
+      // „dnes“ je popisek i čárka: buď oboje, nebo nic
+      if (el.dataset.prednost === '3') ob.querySelector('.dnes').hidden = !m;
+      if (!m) { el.style.visibility = 'hidden'; continue; }
+      hotove.push(m);
+      el.style.left = m.l + 'px';
+      el.style.bottom = m.b + 'px';
+      el.style.setProperty('--nit-x', Math.max(1, Math.min(w - 2, cx - m.l)) + 'px');
+      el.style.setProperty('--nit', (m.b - m.dno > 9 ? m.b - m.dno - 3 : 0) + 'px');
+    }
+    // obloha jen tak vysoká, jak je potřeba
+    ob.style.height = Math.max(90, ...tvary.map(t => t.h), ...hotove.map(m => m.t)) + 'px';
+  }
+}
+addEventListener('resize', rozmistiObzor);
+document.fonts?.ready.then(rozmistiObzor);
+UZKE.addEventListener('change', () => { if (idx) prekresli(); });
+
+// ── Přehled ──
 let prehledOd = null;
-// Kdo je kde: standardně jen nejbližší cesty, ať panel nezabírá úvodní obrazovku
+// kalendář v Přehledu: standardně 4 měsíce, tlačítkem celý rok
+let prehledRok = false;
+const PREHLED_MESICU = 4;
+// Kdo je kde: standardně jen nejbližší cesty, ať seznam nezabírá úvodní obrazovku
 const KDO_KDE_MAX = 4;
 let kdoKdeVse = false;
 function viewPrehled() {
-  const zacatek = prehledOd || DNES.slice(0, 7) + '-01';
-  const mesice = [];
-  for (let i = 0; i < 12; i++) {
-    const d = D(zacatek); d.setUTCMonth(d.getUTCMonth() + i);
-    mesice.push(iso(d));
-  }
-  const potvrzene = stav.cesty.filter(c => c.stav === 'potvrzena');
-  const cestaVDen = (s) => potvrzene.find(c => s >= c.zacatek && s <= c.konec);
-
-  // společné volno (Jana + Jakub + Lukáš doma a volní) – úseky od 3 dní dostanou rámeček
-  const konecRozsahu = (() => { const d = D(zacatek); d.setUTCMonth(d.getUTCMonth() + 12); return plus(iso(d), -1); })();
-  const ramecky = spolecneUseky(plus(zacatek, -40), plus(konecRozsahu, 40), OKNA_MIN);
-
-  const mesicHtml = (m1) => {
-    const d = D(m1), rok = d.getUTCFullYear(), mes = d.getUTCMonth();
-    const n = new Date(Date.UTC(rok, mes + 1, 0)).getUTCDate();
-    const dnyM = Array.from({ length: n }, (_, i) => plus(m1, i));
-    let radku = 1 + OSOBY.length + 1;
-    let h = `<div class="lbl"></div>` + dnyM.map(s => {
-      const c = ['hd', jeVikend(s) && 'we', svatek(s) && 'svatek', s === DNES && 'dnes'].filter(Boolean).join(' ');
-      const t = svatek(s) ? ` title="${esc(svatek(s))}"` : '';
-      return `<div class="${c}"${t}>${DNY[denTydne(s)].slice(0, 2)}<br>${D(s).getUTCDate()}</div>`;
-    }).join('');
-    for (const o of OSOBY) {
-      h += `<div class="lbl" style="color:${o.barva}">${o.jmeno}</div>`;
-      h += dnyM.map(s => {
-        const html = bunka(o, s), lety = idx.lety[o.key].get(s);
-        if (!lety) return html;
-        // den s letem: ✈ v buňce, detail letu v bublině
-        const tipLety = lety.map(t => '✈️ ' + esc(t)).join('\n');
-        return html.replace('class="cell', 'class="cell let').replace(/title="([^"]*)"/, (_, t) => `title="${t}\n${tipLety}"`);
-      }).join('');
-    }
-    function bunka(o, s) {
-      const st = stavDne(o.key, s);
-      const tit = `${o.jmeno} ${fmt(s)}: ${esc(st.duvod)}`;
-      if (st.typ === 'sluzebni') return `<div class="cell sluzebni" title="${tit}"></div>`;
-      if (st.typ === 'vyuka') return `<div class="cell vyuka" style="--b:${o.barva}" title="${o.jmeno} ${fmt(s)}: ${esc(st.duvod)}${svatek(s) ? ' (svátek ' + esc(svatek(s)) + ')' : ''}"></div>`;
-      if (st.typ === 'cesta') return `<div class="cell pryc" style="--b:${o.barva}" title="${tit}"></div>`;
-      if (!st.volno) return `<div class="cell" title="${o.jmeno} ${fmt(s)}: ${o.key === 'lukas' ? 'škola' : o.key === 'matej' ? 'výuka v Londýně' : 'práce'}"></div>`;
-      const cls = st.typ === 'dovolena' ? 'dovolena' : o.key + (st.silne ? '' : ' slabe');
-      return `<div class="cell ${cls}" title="${tit}"></div>`;
-    }
-    h += `<div class="lbl" style="color:var(--spolecne)">Spolu</div>`;
-    h += dnyM.map(s => {
-      const lj = jeDostupny('lukas', s) && jeDostupny('jakub', s);
-      if (spolecnyDen(s)) return `<div class="cell spolecne${jeVikend(s) || svatek(s) ? ' slabe' : ''}" title="${fmt(s)}: volno Jana, Jakub i Lukáš${jeDostupny('matej', s) ? ' + Matěj' : ''}"></div>`;
-      if (lj && pracovniDen(s) && stavDne('jana', s).typ !== 'sluzebni') return `<div class="cell spolecne slabe" style="opacity:.12" title="${fmt(s)}: Lukáš i Jakub volno, Jana by potřebovala dovolenou"></div>`;
-      return `<div class="cell prazdna"></div>`;
-    }).join('');
-    if (potvrzene.some(c => c.konec >= dnyM[0] && c.zacatek <= dnyM[n - 1])) {
-      radku++;
-      h += `<div class="lbl" style="color:var(--cesta)">Cesty</div>`;
-      h += dnyM.map(s => { const c = cestaVDen(s); return c ? `<div class="cell rodcesta" title="${esc(nazevCesty(c))}"></div>` : `<div class="cell prazdna"></div>`; }).join('');
-    }
-    // rámečky přes všechny řádky; useknutá strana (pokračuje v dalším/předchozím měsíci) je čárkovaná
-    for (const [a, b] of ramecky) {
-      if (b < dnyM[0] || a > dnyM[n - 1]) continue;
-      const i0 = a < dnyM[0] ? 0 : pocetDni(dnyM[0], a) - 1;
-      const i1 = b > dnyM[n - 1] ? n - 1 : pocetDni(dnyM[0], b) - 1;
-      const delka = pocetDni(a, b);
-      const cls = ['ramecek', a < dnyM[0] && 'l', b > dnyM[n - 1] && 'r'].filter(Boolean).join(' ');
-      h += `<div class="${cls}" style="grid-column:${i0 + 2}/${i1 + 3};grid-row:1/-1" data-n="${delka} ${dniSlovo(delka)}" title="Společné volno ${fmtRozsah(a, b)} (${delka} ${dniSlovo(delka)})"></div>`;
-    }
-    // vlastní bublina místo nativního title (funguje i klepnutím na mobilu)
-    h = h.replace(/ title="/g, ' data-tip="');
-    return `<div class="month"><h3>${MESICE[mes]} ${rok}</h3><div class="scroll"><div class="grid" style="--dni:${n};grid-template-rows:repeat(${radku},auto)">${h}</div></div></div>`;
+  // otevřené návrhy cest: kdo kolik ohodnotil a co chybí přihlášenému
+  const navrhy = otevreneNavrhy();
+  const kruh = (o, celkem) => {
+    const os = OSOBA[o.key], ma = celkem - o.chybiHlasu, obvod = 2 * Math.PI * 21;
+    return `<div class="kruh o-${o.key}"><div>
+        <svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" stroke="var(--border)"/>${ma ? `<circle cx="23" cy="23" r="21" stroke="var(--b)" stroke-dasharray="${(obvod * ma / celkem).toFixed(1)} ${obvod.toFixed(1)}"/>` : ''}</svg>
+        ${kolecko(os)}</div>${os.jmeno}<small>${celkem ? `${ma} z ${celkem}` : '–'}</small></div>`;
   };
+  const navrhyHtml = navrhy.map(c => {
+    const st = stavNavrhu(c), pocet = st.dest.length, dl = pocetDni(c.zacatek, c.konec);
+    const ja = stav.ja && st.osoby.find(o => o.key === stav.ja.key);
+    const naMe = ja && (ja.bezDestinace || ja.chybiHlasu > 0);
+    const popis = [`${dl} ${dniSlovo(dl)}`, pocet ? `${pocet} ${destinaciSlovo(pocet)}` : 'zatím žádná destinace', c.poznamka].filter(Boolean).join(' · ');
+    const radky = [];
+    if (naMe) {
+      const co = [ja.bezDestinace && 'přidej svoje destinace', ja.chybiHlasu && `ohodnoť ${ja.chybiHlasu} ${ja.chybiHlasu === 1 ? 'destinaci' : destinaciSlovo(ja.chybiHlasu)}`].filter(Boolean).join(' a ');
+      radky.push(`<div class="na-me">Na tobě: ${co}${ja.povinny ? '' : ' (nepovinné)'}</div>`);
+    }
+    if (st.hotovo) {
+      const prum = (d) => { const hl = stav.hlasy.filter(h => h.destinace_id === d.id); return hl.reduce((a, h) => a + h.hodnoceni, 0) / hl.length; };
+      const vede = [...st.dest].sort((a, b) => prum(b) - prum(a))[0];
+      radky.push(`<div class="hotovo">Všichni povinní hlasovali, vede ${esc(vede.zeme)}. Můžete vybrat destinaci a potvrdit cestu.</div>`);
+    }
+    const bezTipu = st.chybiDestinace.filter(k => k !== stav.ja?.key).map(k => OSOBA[k].jmeno);
+    if (bezTipu.length) radky.push(`<div class="d">Bez tipu na destinaci: ${bezTipu.join(', ')}</div>`);
+    const tlacitko = naMe && ja.chybiHlasu ? `Ohodnotit ${ja.chybiHlasu}` : naMe ? 'Přidat tip' : st.hotovo ? 'Vybrat destinaci' : 'Otevřít';
+    return `<article class="navrh-radek">
+      <div class="co"><h3 class="t">${fmtDlouze(c.zacatek, c.konec)}</h3><div class="d">${esc(popis)}</div>${radky.join('')}</div>
+      <div class="kruhy">${st.osoby.map(o => kruh(o, pocet)).join('')}</div>
+      <button class="btn velke${naMe || st.hotovo ? ' primary' : ''}" data-akce="otevrit-navrh" data-id="${c.id}">${tlacitko}</button>
+    </article>`;
+  }).join('');
 
   // kdo je kde: nadcházející soukromé a služební cesty jednotlivců a potvrzené rodinné cesty
   const cestyPryc = [
     ...stav.volno.filter(r => TYPY_PRYC.includes(r.typ) && r.konec >= DNES).map(r => ({ ...r, kdo: OSOBA[r.osoba] })),
-    ...potvrzene.filter(c => c.konec >= DNES).map(c => ({ ...c, typ: 'rodina', popis: nazevCesty(c) })),
+    ...stav.cesty.filter(c => c.stav === 'potvrzena' && c.konec >= DNES).map(c => ({ ...c, typ: 'rodina', popis: nazevCesty(c) })),
   ].sort((x, y) => x.zacatek.localeCompare(y.zacatek));
   const kdoKde = cestyPryc.slice(0, kdoKdeVse ? 30 : KDO_KDE_MAX).map(r => {
-    const dl = pocetDni(r.zacatek, r.konec);
-    const pill = r.typ === 'sluzebni' ? '<span class="pill red">služební</span>'
-      : r.typ === 'rodina' ? '<span class="pill orange">rodinná cesta</span>' : '<span class="pill blue">soukromá</span>';
-    const prave = r.zacatek <= DNES ? ' · <b>právě teď</b>' : '';
-    return `<div class="item">
-      <span class="dot" style="background:${r.kdo ? r.kdo.barva : 'var(--cesta)'}"></span>
-      <div class="main"><div class="t">${r.kdo ? r.kdo.jmeno + ': ' : 'Všichni: '}${esc(r.popis || TYPY[r.typ])}</div>
-        <div class="d">${fmtRozsah(r.zacatek, r.konec)} · ${dl} ${dniSlovo(dl)}${r.lety?.length ? ` · ✈️ ${r.lety.length}` : ''}${prave}</div></div>
-      ${pill}
-      ${r.kdo && !r.cesta_id ? `<button class="btn small ghost" data-akce="upravit-volno" data-id="${r.id}">✎</button>` : ''}
-    </div>`;
+    const lety = r.lety?.length || 0;
+    const info = [fmtDlouze(r.zacatek, r.konec), { sluzebni: 'služebně', cesta: 'soukromě', rodina: 'rodinná cesta' }[r.typ],
+      lety && `${lety} ${lety === 1 ? 'let' : lety < 5 ? 'lety' : 'letů'}`].filter(Boolean).join(', ');
+    return `<li>${r.kdo ? kolecko(r.kdo) : '<span class="osoba o-vsichni" aria-hidden="true">✱</span>'}
+      <div class="main"><div class="t">${r.kdo ? r.kdo.jmeno : 'Všichni'}: ${esc(r.popis || TYPY[r.typ])}</div>
+        <div class="d">${info}${r.zacatek <= DNES ? ' · <b>právě teď</b>' : ''}</div></div>
+      ${r.kdo && !r.cesta_id ? `<button class="btn ghost jen-ikona" data-akce="upravit-volno" data-id="${r.id}" aria-label="Upravit cestu" title="Upravit cestu">✎</button>` : ''}
+    </li>`;
   }).join('');
 
-  // otevřené návrhy cest: co ještě chybí (destinace / hodnocení), zvýrazněné, když čekají na přihlášeného
-  const jmenaOsob = (keys) => keys.map(k => `<b style="color:${OSOBA[k].barva}">${OSOBA[k].jmeno}</b>`).join(', ');
-  const navrhyHtml = otevreneNavrhy().map(c => {
-    const st = stavNavrhu(c);
-    const ja = stav.ja && st.osoby.find(o => o.key === stav.ja.key);
-    const naMe = ja && (ja.bezDestinace || ja.chybiHlasu > 0);
-    const matej = st.osoby.find(o => o.key === 'matej');
-    const radky = [];
-    if (naMe) {
-      const co = [ja.bezDestinace && 'přidej svoje destinace', ja.chybiHlasu && `ohodnoť ${ja.chybiHlasu} ${ja.chybiHlasu === 1 ? 'destinaci' : ja.chybiHlasu < 5 ? 'destinace' : 'destinací'}`].filter(Boolean).join(' a ');
-      radky.push(`<div class="na-me">👉 Na tobě: ${co}${ja.key === 'matej' ? ' (nepovinné)' : ''}</div>`);
-    }
-    if (st.chybiDestinace.length) radky.push(`<div>Chybí destinace od: ${jmenaOsob(st.chybiDestinace)}</div>`);
-    if (st.dest.length && st.chybiHlasy.length) radky.push(`<div>Čeká se na hodnocení: ${jmenaOsob(st.chybiHlasy)}</div>`);
-    if (!st.dest.length) radky.push(`<div>Zatím žádná destinace – hlasovat není o čem.</div>`);
-    if (st.hotovo) {
-      const prum = (d) => { const hl = stav.hlasy.filter(h => h.destinace_id === d.id); return hl.reduce((a, h) => a + h.hodnoceni, 0) / hl.length; };
-      const vede = [...st.dest].sort((a, b) => prum(b) - prum(a))[0];
-      radky.push(`<div class="hotovo">✓ Všichni povinní hlasovali – vede ${esc(vede.zeme)}. Můžete vybrat destinaci a potvrdit cestu.</div>`);
-    }
-    if (st.dest.length && (matej.bezDestinace || matej.chybiHlasu)) radky.push(`<div class="nepovinne">Matěj (nepovinné): ${[matej.bezDestinace && 'bez destinace', matej.chybiHlasu && `chybí ${matej.chybiHlasu} hodnocení`].filter(Boolean).join(', ')}</div>`);
-    const dl = pocetDni(c.zacatek, c.konec);
-    return `<div class="navrh-stav${naMe ? ' ceka' : st.hotovo ? ' hotovy' : ''}">
-      <div class="main">
-        <div class="t">${fmtRozsah(c.zacatek, c.konec)} · ${dl} ${dniSlovo(dl)}${c.poznamka ? ` <span class="d">– ${esc(c.poznamka)}</span>` : ''}</div>
-        <div class="radky">${radky.join('')}</div>
-      </div>
-      <button class="btn small${naMe || st.hotovo ? ' primary' : ''}" data-akce="otevrit-navrh" data-id="${c.id}">${naMe ? 'Hlasovat' : 'Otevřít'}</button>
-    </div>`;
-  }).join('');
+  return `${uvodHtml()}
+    <div class="prehled-dva"><div class="obal">
+      <section class="cekaji">
+        <div class="nadpis"><h2>${cekaNaMe() ? 'Hlasování čeká na tebe' : 'Návrhy cest'}</h2></div>
+        ${navrhyHtml ? `<p class="d-nadpis">Kruh ukazuje, kolik destinací už kdo ohodnotil. Matěj hlasovat nemusí.</p>${navrhyHtml}`
+          : `<p class="empty">Teď se o ničem nehlasuje.</p><button class="btn velke" data-akce="navrhnout">Navrhnout termín</button>`}
+      </section>
+      <section class="kde">
+        <div class="nadpis"><h2>Kdo je kde</h2><button class="btn velke" data-akce="pridat-cestu-osoby">Přidat cestu</button></div>
+        ${kdoKde ? `<ul class="kde-seznam">${kdoKde}</ul>` : '<p class="empty">Nikdo nikam nejede.</p>'}
+        ${cestyPryc.length > KDO_KDE_MAX ? `<button class="btn velke ghost" data-akce="kdo-kde-vse">${kdoKdeVse ? 'Zobrazit méně' : `Zobrazit všechny (${cestyPryc.length})`}</button>` : ''}
+      </section>
+    </div></div>
+    ${kalendarHtml()}`;
+}
 
-  const posun = (n) => { const d = D(zacatek); d.setUTCMonth(d.getUTCMonth() + n); return iso(d); };
-  return `
-    ${navrhyHtml ? `<div class="panel panel-navrhy">
-      <h2>🗳️ Rozpracované návrhy cest</h2>
-      <div class="sub">Neuzavřené termíny: kdo ještě nenavrhl destinace nebo neohodnotil všechny destinace. Povinně Jana, Jakub a Lukáš, Matěj nepovinně.</div>
-      ${navrhyHtml}
-    </div>` : ''}
-    <div class="panel">
-      <div class="row" style="margin-bottom:6px">
-        <h2>Kdo je kde</h2><div class="spacer"></div>
-        <button class="btn small primary" data-akce="pridat-cestu-osoby">+ Přidat cestu</button>
-      </div>
-      <div class="sub">Nejbližší cesty členů rodiny a potvrzené rodinné cesty. Detaily letů jsou v kalendáři níže u dne s ✈.</div>
-      <div class="list">${kdoKde || '<div class="empty">Žádné nadcházející cesty.</div>'}</div>
-      ${cestyPryc.length > KDO_KDE_MAX ? `<button class="btn small ghost" data-akce="kdo-kde-vse" style="margin-top:6px">${kdoKdeVse ? 'Zobrazit méně' : `Zobrazit všechny (${cestyPryc.length})`}</button>` : ''}
-    </div>
-    <div class="panel">
-      <div class="row" style="margin-bottom:12px">
-        <div>
-          <h2>Kdo má kdy volno</h2>
-          <div class="sub" style="margin:0">12 měsíců od ${MESICE[D(zacatek).getUTCMonth()]} ${D(zacatek).getUTCFullYear()}. Najetím na den (na mobilu klepnutím) uvidíš důvod a lety.</div>
+// ── Kalendář: co se kreslí ──
+// záznam, který rozhoduje o stavu dne (stejné pořadí jako ve stavDne)
+function hlavniZaznam(o, s) {
+  const z = idx.zaznamy[o].get(s) || [];
+  for (const typ of ['sluzebni', 'vyuka', 'cesta', 'dovolena']) { const r = z.find(x => x.typ === typ); if (r) return r; }
+  return z[0];
+}
+// pruh osoby v daný den: { klic, trida, popis }, nebo nic (běžný den, víkend, svátek)
+function pruhDne(o, s) {
+  const r = hlavniZaznam(o, s);
+  if (r?.typ === 'vyuka') return { klic: r.id, trida: 'vyuka', popis: OSOBA[o].skola ? 'škola' : 'práce' };
+  // dovolená na rodinnou cestu: kam se jede, říká řádek Cesta
+  if (r?.typ === 'dovolena' && (r.cesta_id || r.popis?.startsWith('Cesta: '))) return { klic: r.id, trida: '', popis: 'dovolená' };
+  if (r) return { klic: r.id, trida: TYPY_PRYC.includes(r.typ) ? 'jinde' : '', popis: r.popis || TYPY[r.typ] };
+  if (o === 'jakub' && s >= jakubVolnoOd()) return { klic: 'bez-prace', trida: 'trvale', popis: 'bez práce' };
+  return null;
+}
+const cestaDne = (s) => { const c = stav.cesty.find(x => x.stav === 'potvrzena' && s >= x.zacatek && s <= x.konec); return c && { klic: c.id, trida: '', popis: nazevCesty(c) }; };
+// sousední dny se stejným klíčem spojí do pruhu; zl / zp = pruh pokračuje před / za rozsahem
+function pruhy(den, od, doDne) {
+  const vse = [];
+  let p = null;
+  for (const s of dny(od, doDne)) {
+    const d = den(s);
+    if (d && p?.klic === d.klic) p.konec = s;
+    else { p = d ? { ...d, zacatek: s, konec: s } : null; if (p) vse.push(p); }
+  }
+  for (const x of vse) {
+    x.zl = x.zacatek === od && den(plus(od, -1))?.klic === x.klic;
+    x.zp = x.konec === doDne && den(plus(doDne, 1))?.klic === x.klic;
+  }
+  return vse;
+}
+const proc = (o) => ({ lukas: 'škola', matej: 'semestr v Londýně' })[o] || 'práce';
+// detail dne do bubliny: důvod a lety
+function tipDne(o, s) {
+  const st = stavDne(o.key, s);
+  const co = (st.duvod || proc(o.key)) + (st.typ === 'vyuka' && svatek(s) ? ` (svátek ${svatek(s)})` : '');
+  return [`${o.jmeno} ${fmt(s)}: ${co}`, ...(idx.lety[o.key].get(s) || []).map(t => '✈️ ' + t)].join('\n');
+}
+
+// ── Kalendář v Přehledu (počítač): měsíc = karta, osoba = řádek ──
+const RADEK = { jana: 3, jakub: 4, lukas: 5, matej: 6, cesty: 7 };
+function kalendarHtml() {
+  const zacatek = prehledOd || prvniVMesici(DNES), mesicu = prehledRok ? 12 : PREHLED_MESICU;
+  const spolecna = spolecneUseky(plus(zacatek, -60), plus(prvniVMesici(zacatek, mesicu), 60), OKNA_MIN);
+  const mesic = (m1) => {
+    const posledni = poslednivMesici(m1);
+    const misto = (a, b) => `grid-column:${pocetDni(m1, a)}/${pocetDni(m1, b) + 1}`;
+    const okraje = (p) => (p.zl ? ' zl' : '') + (p.zp ? ' zp' : '');
+    let h = pruhy(s => jeVikend(s) || svatek(s) ? { klic: 'v' } : null, m1, posledni)
+      .map(p => `<div class="pas" style="${misto(p.zacatek, p.konec)}"></div>`).join('');
+    // společné volno: žlutý sloupec přes Janu, Jakuba a Lukáše; když má celou dobu volno i Matěj, sahá až k němu
+    for (const [a, b] of spolecna) {
+      if (b < m1 || a > posledni) continue;
+      const dl = pocetDni(a, b), p = { zl: a < m1, zp: b > posledni };
+      const sMatejem = [...dny(a, b)].every(s => jeDostupny('matej', s));
+      const i = p.zl ? m1 : a, j = p.zp ? posledni : b;
+      h += `<div class="spolu${okraje(p)}" style="${misto(i, j)};grid-row:1/${sMatejem ? 7 : 6}" data-tip="Společné volno ${fmtRozsah(a, b)} (${dl} ${dniSlovo(dl)})${sMatejem ? '\nVolno má i Matěj' : ''}"><b>${pocetDni(i, j) > 1 ? `${dl} ${dniSlovo(dl)}` : dl}</b></div>`;
+    }
+    for (const s of dny(m1, posledni)) {
+      h += `<div class="hd${svatek(s) ? ' svatek' : ''}${s === DNES ? ' dnes' : ''}" style="${misto(s, s)}"${svatek(s) ? ` data-tip="${esc(svatek(s))}"` : ''}>${DNY[denTydne(s)]}<b>${D(s).getUTCDate()}</b></div>`;
+    }
+    h += '<div class="cara"></div>';
+    const pruh = (p, trida, radek, let_) => {
+      const n = pocetDni(p.zacatek, p.konec);
+      // krátký pruh: popisek jen když se vejde (den je široký asi 28 px), jinak je v bublině
+      const uzky = n <= 2 ? ' uzky' : '';
+      const text = n > 2 || p.popis.length * 6.8 <= n * 28 - 20 ? p.popis : '';
+      return `<div class="pruh ${trida} ${p.trida}${okraje(p)}${uzky}" style="${misto(p.zacatek, p.konec)};grid-row:${radek}${let_ ? ';padding-left:28px' : ''}">${esc(text)}</div>`;
+    };
+    for (const o of OSOBY) {
+      const r = RADEK[o.key], radek = o.key === 'matej' ? ' matej-r' : '';
+      h += pruhy(s => pruhDne(o.key, s), m1, posledni).map(p => pruh(p, `o-${o.key}${radek}`, r, idx.lety[o.key].has(p.zacatek))).join('');
+      for (const s of dny(m1, posledni)) h += `<div class="zona${radek}" style="${misto(s, s)};grid-row:${r}" data-tip="${esc(tipDne(o, s))}">${idx.lety[o.key].has(s) ? LETADLO : ''}</div>`;
+    }
+    const cesty = pruhy(cestaDne, m1, posledni);
+    h += cesty.map(p => pruh(p, 'o-vsichni', RADEK.cesty).replace('<div ', `<div data-tip="${esc(p.popis)}" `)).join('');
+    // svátky měsíce slovy; po sobě jdoucí se stejným názvem dohromady
+    const svatky = pruhy(s => svatek(s) ? { klic: svatek(s) } : null, m1, posledni)
+      .map(p => `<li>${D(p.zacatek).getUTCDate()}.${p.konec > p.zacatek ? `–${D(p.konec).getUTCDate()}.` : ''} ${esc(p.klic)}</li>`).join('');
+    return `<article class="mesic${cesty.length ? ' s-cestou' : ''}">
+      <div><h3>${MESICE[D(m1).getUTCMonth()]}</h3><div class="rok">${m1.slice(0, 4)}</div>${svatky ? `<ul class="svatky">${svatky}</ul>` : ''}</div>
+      <div class="jmena">${OSOBY.map(o => `<span class="${o.key === 'matej' ? 'matej-r' : ''}" style="grid-row:${RADEK[o.key]}">${o.jmeno}</span>`).join('')}${cesty.length ? `<span style="grid-row:${RADEK.cesty}">Cesta</span>` : ''}</div>
+      <div class="dny">${h}</div>
+    </article>`;
+  };
+  return `<section class="kalendar jen-siroka"><div class="obal">
+      <div class="nadpis"><h2>Kdo má kdy volno</h2>
+        <div class="ovladani">
+          <button class="btn jen-ikona" data-akce="prehled-posun" data-smer="zpet" data-od="${prvniVMesici(zacatek, -1)}" aria-label="O měsíc zpět" title="O měsíc zpět">${SIPKA_ZPET}</button>
+          <button class="btn velke" data-akce="prehled-posun" data-smer="dnes" data-od="">Dnes</button>
+          <button class="btn jen-ikona" data-akce="prehled-posun" data-smer="dal" data-od="${prvniVMesici(zacatek, 1)}" aria-label="O měsíc dál" title="O měsíc dál">${SIPKA_DAL}</button>
+          <button class="btn velke" data-akce="prehled-rok">${prehledRok ? `Jen ${PREHLED_MESICU} měsíce` : 'Celý rok'}</button>
         </div>
-        <div class="spacer"></div>
-        <button class="btn small" data-akce="prehled-posun" data-od="${posun(-3)}">← 3 měsíce</button>
-        <button class="btn small" data-akce="prehled-posun" data-od="">Dnes</button>
-        <button class="btn small" data-akce="prehled-posun" data-od="${posun(3)}">3 měsíce →</button>
       </div>
-      <div class="legend" style="margin-bottom:14px">
-        ${OSOBY.map(o => `<span><i style="background:${o.barva}"></i>${o.jmeno}</span>`).join('')}
-        <span><i style="background:var(--lukas);opacity:.28"></i>víkend / svátek / bez práce</span>
-        <span><i class="cell dovolena" style="height:12px"></i>Janina dovolená</span>
-        <span><i class="cell sluzebni" style="height:12px"></i>služební cesta</span>
-        <span><i class="cell pryc" style="height:12px;--b:var(--matej)"></i>volno, ale jinde</span>
-        <span><i class="cell vyuka" style="height:12px;--b:var(--lukas)"></i>škola / práce i přes svátek</span>
-        <span><i style="background:var(--spolecne)"></i>volno Jana + Jakub + Lukáš</span>
-        <span><i style="border:2px solid var(--spolecne);background:none"></i>společné volno 3+ dny</span>
-        <span><i style="background:var(--cesta)"></i>potvrzená cesta</span>
-        <span>✈ let (detail v bublině)</span>
-        <span style="color:var(--red);font-weight:700">červené datum = svátek PH</span>
+      <p class="sub">Plný pruh je volno, obrys znamená, že je dotyčný jinde, šedý obrys školu nebo práci i přes svátek. Šedé sloupce jsou víkendy a filipínské svátky, žluté společné volno od ${OKNA_MIN} dnů. Matěj je v Londýně, proto má řádek pod čarou. Najetím na den uvidíš důvod a lety.</p>
+      <div class="scroll"><div class="mesice">${Array.from({ length: mesicu }, (_, i) => mesic(prvniVMesici(zacatek, i))).join('')}</div></div>
+    </div></section>`;
+}
+
+// ── Kalendář na telefonu: měsíc po týdnech, klepnutím na den jeho detail ──
+let kalMesic = prvniVMesici(DNES);
+let kalDen = DNES;
+function kalPosun(n) {
+  kalMesic = n ? prvniVMesici(kalMesic, n) : prvniVMesici(DNES);
+  const posledni = poslednivMesici(kalMesic);
+  // vybraný den: dnešek, jinak první den společného volna v měsíci, jinak prvního
+  kalDen = kalMesic === prvniVMesici(DNES) ? DNES
+    : spolecneUseky(kalMesic, posledni, OKNA_MIN)[0]?.[0] || kalMesic;
+}
+function viewKalendar() {
+  const posledni = poslednivMesici(kalMesic);
+  const od = plus(kalMesic, -((denTydne(kalMesic) + 6) % 7)), doDne = plus(posledni, (7 - denTydne(posledni)) % 7);
+  const spolecna = spolecneUseky(plus(od, -60), plus(doDne, 60), OKNA_MIN);
+  const spolu = (s) => spolecna.find(([a, b]) => s >= a && s <= b);
+  let tydny = '';
+  for (let po = od; po <= doDne; po = plus(po, 7)) {
+    const ne = plus(po, 6);
+    let h = '';
+    for (const s of dny(po, ne)) {
+      const maLet = OSOBY.some(o => idx.lety[o.key].has(s));
+      const cls = ['kden', (jeVikend(s) || svatek(s)) && 'we', spolu(s) && 'spolu', s.slice(0, 7) !== kalMesic.slice(0, 7) && 'jiny', svatek(s) && 'svatek', s === DNES && 'dnes', s === kalDen && 'vybrany'].filter(Boolean).join(' ');
+      const popis = [`${DNY_CELE[denTydne(s)]} ${fmtDlouze(s, s)}`, svatek(s) && `svátek ${svatek(s)}`, spolu(s) && 'společné volno', maLet && 'let'].filter(Boolean).join(', ');
+      h += `<button class="${cls}" style="grid-column:${pocetDni(po, s)}" data-akce="kal-den" data-id="${s}" aria-pressed="${s === kalDen}" aria-label="${esc(popis)}"><b>${D(s).getUTCDate()}</b>${maLet ? LETADLO : ''}</button>`;
+    }
+    const pruh = (p, trida, radek) => `<div class="pruh ${trida} ${p.trida}${p.zl ? ' zl' : ''}${p.zp ? ' zp' : ''}" style="grid-column:${pocetDni(po, p.zacatek)}/${pocetDni(po, p.konec) + 1};grid-row:${radek}"></div>`;
+    OSOBY.forEach((o, i) => { h += pruhy(s => pruhDne(o.key, s), po, ne).map(p => pruh(p, 'o-' + o.key, i + 2)).join(''); });
+    const cesty = pruhy(cestaDne, po, ne);
+    h += cesty.map(p => pruh(p, 'o-vsichni', 6)).join('');
+    tydny += `<div class="tyden">${h}</div>`;
+  }
+
+  // detail vybraného dne
+  const usek = spolu(kalDen), cesta = cestaDne(kalDen);
+  const veta = [svatek(kalDen) && `Svátek: ${svatek(kalDen)}.`,
+    usek && `Společné volno ${fmtMeziDny(...usek)}, ${pocetDni(...usek)} ${dniSlovo(pocetDni(...usek))}.`,
+    cesta && `Jedete: ${cesta.popis}.`].filter(Boolean).join(' ');
+  const osoba = (o) => {
+    const st = stavDne(o.key, kalDen), lety = idx.lety[o.key].get(kalDen) || [];
+    const co = !st.duvod ? proc(o.key) : st.silne || st.duvod === 'bez práce' ? st.duvod : `volno (${svatek(kalDen) ? 'svátek' : 'víkend'})`;
+    return `<div><dt>${o.jmeno}</dt><dd>${esc(co)}${lety.map(t => `<br>✈️ ${odkazyLetu(t)}`).join('')}</dd></div>`;
+  };
+  return `<section class="kal">
+      <div class="kal-hlava"><h2>${MESICE[D(kalMesic).getUTCMonth()]} <small>${kalMesic.slice(0, 4)}</small></h2>
+        ${kalMesic === prvniVMesici(DNES) ? '' : '<button class="btn velke" data-akce="kal-posun" data-n="0">Dnes</button>'}
+        <button class="btn jen-ikona" data-akce="kal-posun" data-n="-1" aria-label="Předchozí měsíc">${SIPKA_ZPET}</button>
+        <button class="btn jen-ikona" data-akce="kal-posun" data-n="1" aria-label="Další měsíc">${SIPKA_DAL}</button>
       </div>
-      <div class="months">${mesice.map(mesicHtml).join('')}</div>
-    </div>`;
+      <div class="kal-klic">${OSOBY.map(o => `<span class="o-${o.key}"><i></i>${o.jmeno}</span>`).join('')}</div>
+      <div class="kal-dny" aria-hidden="true">${[1, 2, 3, 4, 5, 6, 0].map(d => `<span>${DNY[d]}</span>`).join('')}</div>
+      ${tydny}
+    </section>
+    <section class="den-detail${usek ? ' spolu' : ''}">
+      <h3>${velke(DNY_CELE[denTydne(kalDen)])} ${fmtDlouze(kalDen, kalDen)}</h3>
+      ${veta ? `<p class="sub">${esc(veta)}</p>` : ''}
+      <dl>${OSOBY.map(osoba).join('')}</dl>
+      ${usek && usek[1] >= DNES ? tlacitkoTerminu(...usek, 'primary') : ''}
+    </section>`;
 }
 
 // ── Společná volna ──
@@ -1103,7 +1543,7 @@ function viewJana() {
   const pct = (n) => Math.max(0, Math.min(100, n / Math.max(narok, 1) * 100));
   return `
     <div class="row">
-      <h2 style="font-size:1rem">Janina dovolená</h2>
+      <h2>Janina dovolená</h2>
       <select data-akce="jana-rok">${roky.map(r => `<option${r === janaRok ? ' selected' : ''}>${r}</option>`).join('')}</select>
       <div class="spacer"></div>
       <button class="btn primary" data-akce="pridat-volno" data-osoba="jana" data-typ="dovolena">+ Přidat dovolenou</button>
@@ -1120,7 +1560,7 @@ function viewJana() {
         <div style="width:${pct(planovano)}%;background:var(--orange)"></div>
       </div>
       <div class="legend" style="margin-top:8px">
-        <span><i style="background:var(--blue)"></i>vyčerpáno</span><span><i style="background:var(--orange)"></i>naplánováno</span><span><i style="background:#e5e7eb"></i>zbývá</span>
+        <span><i style="background:var(--blue)"></i>vyčerpáno</span><span><i style="background:var(--orange)"></i>naplánováno</span><span><i style="background:var(--border)"></i>zbývá</span>
       </div>
     </div>
     <div class="panel">
@@ -1411,6 +1851,11 @@ document.getElementById('tabs').addEventListener('click', (e) => {
   prekresli();
   window.scrollTo(0, 0);
 });
+// telefon: nabídka Víc, zavře se výběrem záložky, klepnutím jinam i klávesou Esc
+const vice = document.getElementById('vice');
+const otevriVice = (ano) => { document.getElementById('vice-menu').classList.toggle('otevrene', ano); vice.setAttribute('aria-expanded', ano); };
+document.addEventListener('click', (e) => otevriVice(vice.contains(e.target) && vice.getAttribute('aria-expanded') === 'false'));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') otevriVice(false); });
 
 // ── Bublina s detailem dne v kalendáři ──
 const bublina = document.createElement('div');
@@ -1457,6 +1902,9 @@ app.addEventListener('click', async (e) => {
   const a = el.dataset.akce, id = el.dataset.id;
   if (el.tagName === 'A') e.preventDefault();
   if (a === 'prehled-posun') { prehledOd = el.dataset.od || null; prekresli(); }
+  else if (a === 'prehled-rok') { prehledRok = !prehledRok; prekresli(); }
+  else if (a === 'kal-posun') { kalPosun(Number(el.dataset.n)); prekresli(); }
+  else if (a === 'kal-den') { kalDen = id; prekresli(); }
   else if (a === 'kdo-kde-vse') { kdoKdeVse = !kdoKdeVse; prekresli(); }
   else if (a === 'navrhnout') otevriCestu(null, el.dataset.od, el.dataset.do);
   else if (a === 'upravit-cestu') otevriCestu(najdi(stav.cesty, id));
@@ -1488,7 +1936,7 @@ app.addEventListener('click', async (e) => {
     prekresli();
     const k = document.getElementById('cesta-' + id);
     // odrolovat na kartu (pod přilepené záložky)
-    if (k) { window.scrollTo(0, k.getBoundingClientRect().top + window.scrollY - 60); k.classList.add('blik'); setTimeout(() => k.classList.remove('blik'), 1600); }
+    if (k) { window.scrollTo(0, k.getBoundingClientRect().top + window.scrollY - 84); k.classList.add('blik'); setTimeout(() => k.classList.remove('blik'), 1600); }
   }
   else if (a === 'upravit-destinaci') { const d = najdi(stav.destinace, el.dataset.did); otevriDestinaci(d.cesta_id, d); }
   else if (a === 'smazat-destinaci') {
@@ -1548,7 +1996,14 @@ async function nacti(s) {
     const jmenoCele = s?.jmeno || '';
     const key = osobaZeJmena(jmenoCele);
     stav.ja = key ? { key, jmeno: OSOBA[key].jmeno, jmenoCele } : null;
-    if (stav.ja) document.getElementById('header-meta').textContent = `Přihlášen(a): ${stav.ja.jmeno}`;
+    if (stav.ja) {
+      const ja = document.getElementById('header-ja');
+      ja.classList.add('o-' + key);
+      ja.textContent = OSOBA[key].zkr;
+      ja.title = `Přihlášen(a): ${stav.ja.jmeno}`;
+      ja.setAttribute('aria-label', ja.title);
+      ja.hidden = false;
+    }
     try { const v = localStorage.getItem('planovac-view'); if (v && document.querySelector(`#tabs [data-view="${v}"]`)) stav.view = v; } catch (_) {}
     prekresli();
   } catch (e) {
