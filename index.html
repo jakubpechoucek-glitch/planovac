@@ -26,7 +26,7 @@
       --border-silny: #b9c6c2;
       --text: #10302f;
       --muted: #566a68;
-      --green: #1b6b45;  --green-bg: #dff2e6;
+      --green: #1b6b45;
       --red: #b3341a;
       --radius: 14px;
       --shadow: none;
@@ -67,7 +67,7 @@
         --border-silny: #3b6264;
         --text: #e6f2f0;
         --muted: #a3bfbb;
-        --green: #8ed8ae;  --green-bg: #14402d;
+        --green: #8ed8ae;
         --red: #ff9c86;
         --laguna: #0d4245;
         --more: #062324;
@@ -134,18 +134,7 @@
     .o-vsichni { --b: var(--cesta); --nb: var(--na-ceste); }
 
     /* ── Obecné prvky ── */
-    .view { display: flex; flex-direction: column; gap: 16px; }
-    .obal.view { max-width: 1164px; padding-top: 28px; padding-bottom: 56px; }
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-    }
-    .panel h2 { font-size: 1.3rem; line-height: 1.25; margin-bottom: 4px; }
-    .panel .sub { font-size: .85rem; color: var(--muted); margin-bottom: 14px; }
     .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .spacer { flex: 1; }
 
     button.btn, .btn {
       font: inherit; font-size: .85rem; font-weight: 600;
@@ -292,16 +281,6 @@
     .den-detail dd { font-size: .9rem; overflow-wrap: anywhere; }
     .den-detail .btn { margin-top: 14px; }
 
-    /* ── Seznamy ── */
-    .list { display: flex; flex-direction: column; }
-    .item { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--border); }
-    .item:first-child { border-top: none; }
-    .item .main { flex: 1; min-width: 0; }
-    .item .t { font-weight: 600; font-size: .95rem; }
-    .item .d { font-size: .85rem; color: var(--muted); margin-top: 2px; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-    .pill { font-size: .78rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
-    .pill.green { background: var(--green-bg); color: var(--green); }
     .empty { font-size: .9rem; color: var(--muted); padding: 12px 0; }
 
     /* ── Cesty a Janina dovolená: společné prvky ── */
@@ -480,6 +459,36 @@
     .cena b { display: block; }
     .cena.siroka { flex: 2 1 568px; }
 
+    /* ── Úpravy ── */
+    .upravy .obal { padding-bottom: 30px; }
+    .upravy .kdy-hlava { padding-inline: 0; }
+    .upravy-volba { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 24px; }
+    .osoby button { display: flex; align-items: center; gap: 9px; padding: 0 16px 0 7px; }
+    .osoby .osoba { width: 32px; height: 32px; font-size: .82rem; }
+    .zaskrtnout { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: .95rem; cursor: pointer; }
+    .zaskrtnout input { width: 22px; height: 22px; accent-color: var(--slunce); color-scheme: light; }
+    .upravy-dva { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 44px 64px; padding-top: 40px; }
+    .upravy-dva > .zapisy { flex: 1.5 1 480px; min-width: 0; }
+    .upravy-dva .vpravo { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 44px; }
+    .upravy-dva .vysvetleni { margin-top: 4px; }
+    .zapisy h3 { font-size: .95rem; font-weight: 600; color: var(--muted); padding: 20px 0 6px; border-bottom: 1px solid var(--border-silny); }
+    .zapisy ul { list-style: none; }
+    .zapisy li { display: flex; align-items: center; gap: 4px; min-height: 64px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+    .zapisy .main { flex: 1; min-width: 0; line-height: 1.4; }
+    .zapisy .main > * { display: block; overflow-wrap: anywhere; }
+    .zapisy .main b { font-weight: 600; font-size: 1.02rem; }
+    .zapisy .main span { font-size: .95rem; }
+    .zapisy small, .nastaveni small { font-size: .88rem; color: var(--muted); }
+    .zapisy ul + .btn { margin-top: 16px; }
+    .znak { width: 14px; height: 40px; border-radius: 7px; margin-right: 12px; flex: none; }
+    .datum { width: 64px; flex: none; font-size: .88rem; line-height: 1.35; color: var(--muted); }
+    .datum b { display: block; font-size: 1.02rem; font-weight: 600; color: var(--red); }
+    .nastaveni label { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .nastaveni label > span { flex: 1 1 170px; }
+    .nastaveni label b, .nastaveni label small { display: block; }
+    .nastaveni input { min-height: 44px; }
+    .nastaveni input[type="number"] { width: 92px; }
+
     /* ── Dialog ── */
     dialog { margin: auto; border: none; border-radius: 18px; padding: 0; background: var(--card); color: var(--text); width: min(460px, calc(100vw - 32px)); box-shadow: 0 20px 50px rgba(0,0,0,.3); }
     dialog::backdrop { background: rgba(6,35,36,.55); }
@@ -564,8 +573,6 @@
       .navrh-radek .co { flex-basis: 100%; }
       .navrh-radek .kruhy { flex: 1; }
       .kruh { width: 52px; }
-      .obal.view { padding-top: 18px; padding-bottom: 28px; }
-      .panel { padding: 16px; }
       .btn, button.btn { min-height: 44px; }
       .btn.small { min-height: 40px; }
       input, select, textarea { font-size: 16px; }
@@ -581,6 +588,11 @@
       .potvrzena { flex-direction: column; }
       .potvrzena .zapad { flex: none; min-height: 150px; }
       .potvrzena-text { flex: none; padding: 20px 18px; }
+      .upravy-dva { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 36px; padding-top: 24px; }
+      .upravy-dva > .zapisy, .upravy-dva .vpravo { flex: none; }
+      .upravy-dva .vpravo { gap: 36px; }
+      .upravy .kdy-hlava .btn { flex: 1 1 100%; order: 3; }
+      .osoby button { flex-direction: column; justify-content: center; gap: 4px; min-height: 68px; padding: 6px 4px; font-size: .9rem; }
       .dovolena .obal { padding-top: 14px; padding-bottom: 24px; }
       .dov-akce { width: 100%; }
       .dov-akce .btn { flex: 1; }
@@ -764,14 +776,14 @@ function fmtRozsah(a, b) {
   if (a === b) return `${DNY[denTydne(a)]} ${fmt(a)}`;
   return D(a).getUTCFullYear() === D(b).getUTCFullYear() ? `${fmtKratce(a)} – ${fmt(b)}` : `${fmt(a)} – ${fmt(b)}`;
 }
-// „28.–30. listopadu“; rok jen když není letošní
-function fmtDlouze(a, b) {
+// „28.–30. listopadu“; rok jen když není letošní (a sRokem ho nevypne)
+function fmtDlouze(a, b, sRokem = true) {
   const [ra, rb] = [a.slice(0, 4), b.slice(0, 4)], letos = DNES.slice(0, 4);
   const den = (s) => `${D(s).getUTCDate()}.\u00a0${MESICE_GEN[D(s).getUTCMonth()]}`;
-  const rok = rb !== letos && ra !== letos ? ` ${rb}` : '';
+  const rok = sRokem && rb !== letos && ra !== letos ? ` ${rb}` : '';
   if (a === b) return den(a) + rok;
   if (a.slice(0, 7) === b.slice(0, 7)) return `${D(a).getUTCDate()}.–${den(b)}${rok}`;
-  return `${den(a)}${ra !== rb && ra !== letos ? ` ${ra}` : ''} – ${den(b)}${rok}`;
+  return `${den(a)}${rok && ra !== rb ? ` ${ra}` : ''} – ${den(b)}${rok}`;
 }
 // „28.–30. 11.“, „30. 12.–3. 1.“
 const fmtMeziDny = (a, b) => `${a.slice(0, 7) === b.slice(0, 7) ? `${D(a).getUTCDate()}.` : fmtKratce(a)}–${fmtKratce(b)}`.replaceAll(' ', '\u00a0');
@@ -1079,7 +1091,7 @@ function prekresli() {
   // totéž s rozbalenými podrobnostmi a vodorovným posunem
   const rozbalene = [...app.querySelectorAll('details[open][data-rozbal]')].map(d => d.dataset.rozbal);
   const posuny = [...app.querySelectorAll('[data-posun]')].map(e => [e.dataset.posun, e.scrollLeft]);
-  app.innerHTML = stav.view === 'upravy' ? `<div class="obal view">${v()}</div>` : v();
+  app.innerHTML = v();
   app.querySelectorAll('[data-rozbal]').forEach(d => { d.open = rozbalene.includes(d.dataset.rozbal); });
   for (const [klic, x] of posuny) { const e = app.querySelector(`[data-posun="${klic}"]`); if (e) e.scrollLeft = x; }
   if (f.akce) [...app.querySelectorAll('[data-akce]')].find(e => stejny(e.dataset))?.focus({ preventScroll: true });
@@ -1776,58 +1788,64 @@ function viewJana() {
     </div>`;
 }
 
-// ── Úpravy: seznam volna, svátky, nastavení ──
+// ── Úpravy: zapsané volno, svátky, nastavení ──
 let upravyOsoba = 'lukas';
 let upravyStare = false;
+let svatkyVse = false;
+const SVATKY_MAX = 8;  // kolik nejbližších svátků je vidět bez rozbalení
+const TUZKA = '<svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 1-4.500L16 4.500l3.500 3.500L8.500 19zM13.500 7l3.500 3.500"/></svg>';
+const KOS = '<svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>';
+
+// seznam rozdělený nadpisy podle roku, u položek se pak rok neopakuje
+const poLetech = (seznam, datum, radek) => [...new Set(seznam.map(x => datum(x).slice(0, 4)))].map(rok =>
+  `<h3>${rok}</h3><ul>${seznam.filter(x => datum(x).startsWith(rok)).map(radek).join('')}</ul>`).join('');
+
+function radekVolna(r) {
+  const n = pocetDni(r.zacatek, r.konec), nazev = r.popis || TYPY[r.typ], lety = (r.lety || []).length;
+  const druh = r.typ === 'vyuka' ? ' vyuka' : TYPY_PRYC.includes(r.typ) ? ' jinde' : '';
+  const info = [nazev !== TYPY[r.typ] && TYPY[r.typ], lety && `${lety} ${kolikSlovo(lety, 'let', 'lety', 'letů')}`,
+    r.zdroj && r.zdroj !== 'cesta' && (r.zdroj === 'ručně' ? 'ručně' : `zdroj ${r.zdroj}`), r.pridal && krestni(r.pridal)].filter(Boolean).join(', ');
+  return `<li><i class="znak pruh${druh} o-${r.osoba}" aria-hidden="true"></i>
+    <div class="main"><b>${esc(nazev)}</b><span>${fmtDlouze(r.zacatek, r.konec, false)}, ${n} ${dniSlovo(n)}</span><small>${esc(info)}</small></div>
+    ${r.cesta_id ? `<button class="btn velke" data-akce="otevrit-navrh" data-id="${r.cesta_id}">Otevřít cestu</button>`
+      : `<button class="btn ghost jen-ikona" data-akce="upravit-volno" data-id="${r.id}" aria-label="Upravit: ${esc(nazev)}" title="Upravit">${TUZKA}</button><button class="btn ghost mazat jen-ikona" data-akce="smazat-volno" data-id="${r.id}" aria-label="Smazat: ${esc(nazev)}" title="Smazat">${KOS}</button>`}</li>`;
+}
+const radekSvatku = (s) => `<li><span class="datum"><b>${fmtKratce(s.datum).replace(' ', '\u00a0')}</b>${DNY[denTydne(s.datum)]}</span>
+  <div class="main"><b>${esc(s.nazev)}</b><small>${esc(s.zdroj === 'ručně' ? 'ručně' : `zdroj ${s.zdroj}`)}</small></div>
+  <button class="btn ghost mazat jen-ikona" data-akce="smazat-svatek" data-id="${s.id}" aria-label="Smazat svátek ${esc(s.nazev)}" title="Smazat">${KOS}</button></li>`;
+
 function viewUpravy() {
-  const zaznamy = stav.volno.filter(r => r.osoba === upravyOsoba && (upravyStare || r.konec >= DNES)).sort((a, b) => a.zacatek.localeCompare(b.zacatek));
-  const svatky = stav.svatky.filter(s => upravyStare || s.datum >= DNES);
-  return `
-    <div class="panel">
-      <div class="row" style="margin-bottom:12px">
-        <h2>Zapsané volno</h2>
-        <select data-akce="upravy-osoba">${OSOBY.map(o => `<option value="${o.key}"${o.key === upravyOsoba ? ' selected' : ''}>${o.jmeno}</option>`).join('')}</select>
-        <label style="font-size:.8rem;color:var(--muted)"><input type="checkbox" data-akce="upravy-stare"${upravyStare ? ' checked' : ''}> i minulé</label>
-        <div class="spacer"></div>
-        <button class="btn primary" data-akce="pridat-volno" data-osoba="${upravyOsoba}">+ Přidat volno</button>
+  const o = OSOBA[upravyOsoba];
+  const zaznamy = stav.volno.filter(r => r.osoba === o.key && (upravyStare || r.konec >= DNES)).sort((a, b) => a.zacatek.localeCompare(b.zacatek));
+  const svatky = stav.svatky.filter(s => upravyStare || s.datum >= DNES).sort((a, b) => a.datum.localeCompare(b.datum));
+  const videt = svatkyVse || upravyStare ? svatky : svatky.slice(0, SVATKY_MAX);
+  return `<section class="uvod upravy"><div class="obal">
+      <div class="kdy-hlava"><h1>Zapsané volno</h1><button class="btn velke slunce" data-akce="pridat-volno" data-osoba="${o.key}">Přidat volno</button></div>
+      <p class="kdy-popis">${o.vikendy ? 'Víkendy a filipínské svátky se počítají samy, zapisuje se jen to ostatní.' : `${o.jmeno} je v Londýně, takže se mu víkendy ani filipínské svátky nepočítají. Volno má jen to, co je tady zapsané.`}</p>
+      <div class="upravy-volba">
+        <div class="prepinac osoby" role="group" aria-label="Čí volno ukázat">${OSOBY.map(x => `<button data-akce="upravy-osoba" data-id="${x.key}" aria-pressed="${x === o}">${kolecko(x)}${x.jmeno}</button>`).join('')}</div>
+        <label class="zaskrtnout"><input type="checkbox" data-akce="upravy-stare"${upravyStare ? ' checked' : ''}>Ukázat i minulé</label>
       </div>
-      <div class="list">
-        ${zaznamy.length ? zaznamy.map(r => `
-          <div class="item">
-            <span class="dot" style="background:${OSOBA[r.osoba].barva}"></span>
-            <div class="main">
-              <div class="t">${esc(r.popis || TYPY[r.typ])}</div>
-              <div class="d">${fmtRozsah(r.zacatek, r.konec)} · ${pocetDni(r.zacatek, r.konec)} ${dniSlovo(pocetDni(r.zacatek, r.konec))} · ${TYPY[r.typ]} · ${esc(r.zdroj)}${r.pridal ? ' · ' + esc(r.pridal.split(' ')[0]) : ''}</div>
-            </div>
-            ${r.cesta_id ? '<span class="pill green">z cesty</span>' : `<button class="btn small ghost" data-akce="upravit-volno" data-id="${r.id}">✎</button>
-            <button class="btn small ghost" data-akce="smazat-volno" data-id="${r.id}">🗑</button>`}
-          </div>`).join('') : '<div class="empty">Nic zapsáno.</div>'}
-      </div>
-    </div>
-    <div class="panel">
-      <div class="row" style="margin-bottom:6px">
-        <h2>Státní svátky na Filipínách</h2><div class="spacer"></div>
-        <button class="btn" data-akce="pridat-svatek">+ Přidat svátek</button>
-      </div>
-      <div class="sub">Platí pro celou rodinu: Lukáš nemá školu, Jana nepracuje. Nově vyhlášené svátky (special non-working days) přidej sem.</div>
-      <div class="list">
-        ${svatky.map(s => `
-          <div class="item">
-            <span class="dot" style="background:var(--red)"></span>
-            <div class="main"><div class="t">${esc(s.nazev)}</div><div class="d">${DNY[denTydne(s.datum)]} ${fmt(s.datum)} · ${esc(s.zdroj)}</div></div>
-            <button class="btn small ghost" data-akce="smazat-svatek" data-id="${s.id}">🗑</button>
-          </div>`).join('') || '<div class="empty">Žádné svátky.</div>'}
-      </div>
-    </div>
-    <div class="panel">
-      <h2 style="margin-bottom:12px">Nastavení</h2>
-      <div class="row" style="margin-bottom:10px">
-        <span style="font-size:.85rem;min-width:220px">Jakub má volno (bez práce) od</span>
-        <input type="date" data-akce="jakub-od" value="${jakubVolnoOd()}">
-      </div>
-      <div class="row">
-        <span style="font-size:.85rem;min-width:220px">Janin roční nárok na dovolenou</span>
-        <input type="number" min="0" max="60" data-akce="narok-input" value="${narokJany()}" style="width:80px"> <span style="font-size:.85rem;color:var(--muted)">pracovních dnů</span>
+    </div></section>
+    <div class="obal cesty upravy-dva">
+      <section class="zapisy">
+        <div class="nadpis"><h2>${o.jmeno}</h2><span class="d-nadpis">${zaznamy.length ? `${zaznamy.length} ${kolikSlovo(zaznamy.length, 'zápis', 'zápisy', 'zápisů')}` : ''}</span></div>
+        ${zaznamy.length ? poLetech(zaznamy, r => r.zacatek, radekVolna) : `<p class="empty">${upravyStare ? 'Nic zapsáno.' : 'Od dneška dál nic zapsáno.'}</p>`}
+      </section>
+      <div class="vpravo">
+        <section class="zapisy">
+          <div class="nadpis"><h2>Filipínské svátky</h2><button class="btn velke" data-akce="pridat-svatek">Přidat svátek</button></div>
+          <p class="vysvetleni">Lukáš nemá školu a Jana nepracuje. Nově vyhlášené svátky (special non-working days) přidej sem.</p>
+          ${svatky.length ? poLetech(videt, s => s.datum, radekSvatku) : '<p class="empty">Žádné svátky.</p>'}
+          ${!upravyStare && svatky.length > SVATKY_MAX ? `<button class="btn velke" data-akce="svatky-vse">${svatkyVse ? 'Zobrazit méně' : `Zobrazit všechny (${svatky.length})`}</button>` : ''}
+        </section>
+        <section class="nastaveni">
+          <div class="nadpis"><h2>Nastavení</h2></div>
+          <label><span><b>Jakub je bez práce od</b><small>Od toho dne má volno každý den.</small></span>
+            <input type="date" data-akce="jakub-od" value="${jakubVolnoOd()}"></label>
+          <label><span><b>Janin nárok na dovolenou</b><small>Pracovních dnů za kalendářní rok.</small></span>
+            <input type="number" min="0" max="60" inputmode="numeric" data-akce="narok-input" value="${narokJany()}"></label>
+        </section>
       </div>
     </div>`;
 }
@@ -2022,6 +2040,8 @@ formSvatek.addEventListener('submit', (e) => {
   proved(async () => {
     stav.svatky.push(await api.pridejSvatek(r));
     stav.svatky.sort((a, b) => a.datum.localeCompare(b.datum));
+    // nový svátek nesmí zůstat schovaný za nejbližšími
+    if (stav.svatky.filter(s => s.datum >= DNES).findIndex(s => s.datum === r.datum) >= SVATKY_MAX) svatkyVse = true;
   }, 'Svátek přidán');
 });
 document.querySelectorAll('[data-zavrit]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
@@ -2095,6 +2115,8 @@ app.addEventListener('click', async (e) => {
   else if (a === 'prehled-rok') { prehledRok = !prehledRok; prekresli(); }
   else if (a === 'kal-posun') { kalPosun(Number(el.dataset.n)); prekresli(); }
   else if (a === 'kal-den') { kalDen = id; prekresli(); }
+  else if (a === 'upravy-osoba') { upravyOsoba = id; prekresli(); }
+  else if (a === 'svatky-vse') { svatkyVse = !svatkyVse; prekresli(); }
   else if (a === 'kdo-kde-vse') { kdoKdeVse = !kdoKdeVse; prekresli(); }
   else if (a === 'navrhnout') otevriCestu(null, el.dataset.od, el.dataset.do);
   else if (a === 'upravit-cestu') otevriCestu(najdi(stav.cesty, id));
@@ -2169,20 +2191,36 @@ app.addEventListener('click', async (e) => {
   else if (a === 'narok') { stav.view = 'upravy'; prekresli(); app.querySelector('[data-akce="narok-input"]')?.focus(); }
 });
 
+// Nastavení se uloží, až se v poli přestane psát nebo se z něj odejde. V Úpravách se přitom nepřekresluje,
+// aby se nepřerušilo psaní data. Prázdné nebo nedopsané pole se neukládá a vrátí se původní hodnota.
+const NASTAVENI = {
+  'jakub-od': { klic: 'jakub_volno_od', ted: jakubVolnoOd, cti: (h) => h >= '2000' ? h : null },
+  'narok-input': { klic: 'jana_narok', ted: narokJany, cti: (h) => h === '' ? null : Math.max(0, Math.round(Number(h))) },
+};
+let casovacNastaveni;
+async function ulozNastaveni(el) {
+  const { klic, ted, cti } = NASTAVENI[el.dataset.akce], hodnota = cti(el.value);
+  if (hodnota === null || hodnota === ted()) { if (document.activeElement !== el) el.value = ted(); return; }
+  try {
+    await api.ulozNastaveni(klic, hodnota);
+    stav.nastaveni[klic] = hodnota;
+    toast('Uloženo');
+    if (stav.view !== 'upravy') prekresli();
+  } catch (e) { console.error(e); toast('Nepovedlo se: ' + (e.message || e), true); prekresli(); }
+}
+
 app.addEventListener('change', (e) => {
   const el = e.target.closest('[data-akce]');
   if (!el) return;
   const a = el.dataset.akce;
   if (a === 'jana-rok') { janaRok = Number(el.value); prekresli(); }
-  else if (a === 'upravy-osoba') { upravyOsoba = el.value; prekresli(); }
   else if (a === 'upravy-stare') { upravyStare = el.checked; prekresli(); }
-  else if (a === 'jakub-od' && el.value) {
-    proved(async () => { await api.ulozNastaveni('jakub_volno_od', el.value); stav.nastaveni.jakub_volno_od = el.value; }, 'Uloženo');
-  }
-  else if (a === 'narok-input') {
-    const n = Math.max(0, Math.round(Number(el.value) || 0));
-    proved(async () => { await api.ulozNastaveni('jana_narok', n); stav.nastaveni.jana_narok = n; }, 'Uloženo');
-  }
+  else if (NASTAVENI[a]) { clearTimeout(casovacNastaveni); casovacNastaveni = setTimeout(() => ulozNastaveni(el), 800); }
+});
+app.addEventListener('focusout', (e) => {
+  if (!NASTAVENI[e.target.dataset?.akce]) return;
+  clearTimeout(casovacNastaveni);
+  ulozNastaveni(e.target);
 });
 
 // ── Načtení ──────────────────────────────────────────────
@@ -2207,7 +2245,7 @@ async function nacti(s) {
     prekresli();
   } catch (e) {
     console.error(e);
-    app.innerHTML = `<div class="panel"><h2>Data se nepodařilo načíst</h2><div class="sub">${esc(e.message || e)}</div></div>`;
+    app.innerHTML = `<div class="obal cesty"><div class="nadpis"><h2>Data se nepodařilo načíst</h2></div><p class="vysvetleni">${esc(e.message || e)}</p></div>`;
   }
 }
 
