@@ -971,8 +971,6 @@ function stavDne(o, s) {
   return { volno: false };
 }
 const jeVolno = (o, s) => stavDne(o, s).volno;
-// může jet s rodinou: má volno a není pryč (služební nebo soukromá cesta)
-const jeDostupny = (o, s) => { const st = stavDne(o, s); return st.volno && !st.pryc; };
 
 // Pracovní dny v rozsahu, na které by si Jana musela vzít dovolenou (bez dnů, kdy už něco zapsaného má)
 const janaDnyDovolene = (a, b, ignorovatCestu = null) => [...dny(a, b)].filter(s => pracovniDen(s)
@@ -1000,7 +998,7 @@ function spolecnaOkna(od, doDne, minDelka) {
     if (start && pocetDni(start, konec) >= minDelka) {
       let matej = 0, janaSluzebne = 0;
       for (const s of dny(start, konec)) {
-        if (jeDostupny('matej', s)) matej++;
+        if (jeVolno('matej', s)) matej++;
         if (stavDne('jana', s).typ === 'sluzebni') janaSluzebne++;
       }
       okna.push({ zacatek: start, konec, delka: pocetDni(start, konec), janaDov: janaPotrebuje(start, konec), janaSluzebne, matej });
@@ -1008,7 +1006,7 @@ function spolecnaOkna(od, doDne, minDelka) {
     start = null;
   };
   for (const s of dny(od, doDne)) {
-    if (jeDostupny('lukas', s) && jeDostupny('jakub', s)) { if (!start) start = s; }
+    if (jeVolno('lukas', s) && jeVolno('jakub', s)) { if (!start) start = s; }
     else if (start) uzavri(plus(s, -1));
   }
   if (start) uzavri(doDne);
@@ -1054,7 +1052,7 @@ function horizont() {
 }
 
 // Celá rodina doma a volná: Jana, Jakub i Lukáš mají volno a nikdo z nich není pryč
-const spolecnyDen = (s) => RODINA_DOMA.every(o => jeDostupny(o, s));
+const spolecnyDen = (s) => RODINA_DOMA.every(o => jeVolno(o, s));
 // souvislé úseky společného volna v rozsahu, alespoň minDelka dní → [[zacatek, konec], …]
 function spolecneUseky(od, doDne, minDelka) {
   const useky = [];
@@ -1133,7 +1131,7 @@ function uvodHtml() {
     const vTerminu = [...dny(a, b)];
     const svatky = [...new Set(vTerminu.map(svatek).filter(Boolean))];
     const janaMa = vTerminu.some(s => pracovniDen(s) && stavDne('jana', s).typ === 'dovolena');
-    const matej = vTerminu.filter(s => jeDostupny('matej', s)).length;
+    const matej = vTerminu.filter(s => jeVolno('matej', s)).length;
     const c = cestaVTerminu(a, b);
     const vety = [
       `${velke(DNY_CELE[denTydne(a)])} až ${DNY_CELE[denTydne(b)]}, ${dl} ${dniSlovo(dl)}.`,
@@ -1398,7 +1396,7 @@ function kalendarHtml() {
     for (const [a, b] of spolecna) {
       if (b < m1 || a > posledni) continue;
       const dl = pocetDni(a, b), p = { zl: a < m1, zp: b > posledni };
-      const sMatejem = [...dny(a, b)].every(s => jeDostupny('matej', s));
+      const sMatejem = [...dny(a, b)].every(s => jeVolno('matej', s));
       const i = p.zl ? m1 : a, j = p.zp ? posledni : b;
       h += `<div class="spolu${okraje(p)}" style="${misto(i, j)};grid-row:1/${sMatejem ? 7 : 6}" data-tip="Společné volno ${fmtRozsah(a, b)} (${dl} ${dniSlovo(dl)})${sMatejem ? '\nVolno má i Matěj' : ''}"><b>${pocetDni(i, j) > 1 ? `${dl} ${dniSlovo(dl)}` : dl}</b></div>`;
     }
@@ -1556,11 +1554,11 @@ function faktaTerminu(a, b) {
   const duvody = (o, seznam) => [...new Set(seznam.map(s => stavDne(o, s).duvod || proc(o)))];
   if (jinde.length) f.unshift({ pozor: true, t: `Jana je ${jinde.length} ${dniSlovo(jinde.length)} jinde`, d: `${duvody('jana', jinde).join(', ')} ${rozsahy(jinde)}` });
   for (const o of ['jakub', 'lukas']) {
-    const nemuze = vse.filter(s => !jeDostupny(o, s));
+    const nemuze = vse.filter(s => !jeVolno(o, s));
     if (!nemuze.length) celou.push(o);
     else f.push({ pozor: true, t: `${OSOBA[o].jmeno} má volno ${n - nemuze.length} z ${n} dní`, d: `${duvody(o, nemuze).join(', ')} ${rozsahy(nemuze)}` });
   }
-  const matej = vse.filter(s => jeDostupny('matej', s));
+  const matej = vse.filter(s => jeVolno('matej', s));
   if (matej.length === n) celou.push('matej');
   if (celou.length) f.push({ t: `${vyjmenuj(celou.map(o => OSOBA[o].jmeno))} ${celou.length > 1 ? 'mají' : 'má'} volno celou dobu`,
     d: [...new Set(celou.flatMap(o => vse.map(s => pruhDne(o, s)?.popis).filter(Boolean)))].join(', ') });
@@ -1593,7 +1591,7 @@ function terminyHtml() {
   const volna = terminyDov
     // termíny navíc oproti společnému volnu: stojí Janinu dovolenou, nebo je Jana zrovna na služební cestě
     ? spolecnaOkna(DNES, horizont(), OKNA_MIN).filter(w => w.janaDov || w.janaSluzebne)
-    : spolecneUseky(DNES, horizont(), OKNA_MIN).map(([zacatek, konec]) => ({ zacatek, konec, delka: pocetDni(zacatek, konec), matej: [...dny(zacatek, konec)].filter(s => jeDostupny('matej', s)).length }));
+    : spolecneUseky(DNES, horizont(), OKNA_MIN).map(([zacatek, konec]) => ({ zacatek, konec, delka: pocetDni(zacatek, konec), matej: [...dny(zacatek, konec)].filter(s => jeVolno('matej', s)).length }));
   const termin = (w) => {
     const { zacatek: a, konec: b, delka: dl } = w, r = Math.round(Math.max(36, Math.min(76, 18 * Math.sqrt(dl))));
     const skola = [...new Set([...dny(a, b)].flatMap(s => (idx.zaznamy.lukas.get(s) || []).filter(x => x.typ === 'skola').map(x => x.popis)))].join(', ');
@@ -1967,7 +1965,7 @@ function napovedaCesty() {
   if (!f.zacatek.value || !f.konec.value || f.konec.value < f.zacatek.value) { hint.textContent = ''; return; }
   const n = pocetDni(f.zacatek.value, f.konec.value);
   const j = janaPotrebuje(f.zacatek.value, f.konec.value, upravovanaCesta?.id ?? null);
-  const nemuze = ['lukas', 'jakub'].filter(o => [...dny(f.zacatek.value, f.konec.value)].some(s => !jeDostupny(o, s))).map(o => OSOBA[o].jmeno);
+  const nemuze = ['lukas', 'jakub'].filter(o => [...dny(f.zacatek.value, f.konec.value)].some(s => !jeVolno(o, s))).map(o => OSOBA[o].jmeno);
   if ([...dny(f.zacatek.value, f.konec.value)].some(s => stavDne('jana', s).typ === 'sluzebni')) nemuze.unshift('Jana (služební cesta)');
   hint.textContent = `${n} ${dniSlovo(n)} · Jana čerpá ${j} ${dniSlovo(j)} dovolené` + (nemuze.length ? ` · ${nemuze.join(' a ')} nemá celou dobu volno` : '');
 }
